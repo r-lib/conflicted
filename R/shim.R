@@ -24,7 +24,6 @@ shim_library_3_6 <- function(
 
     conflicts_reset()
     defer(conflicts_register())
-    on_detach(package, \() conflicts_remove(package))
 
     library(
       package,
@@ -71,7 +70,6 @@ shim_require_3_6 <- function(
 
   conflicts_reset()
   defer(conflicts_register())
-  on_detach(package, \() conflicts_remove(package))
 
   require(
     package,
