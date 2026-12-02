@@ -2,10 +2,14 @@
 
 ## conflicted (development version)
 
+## conflicted 1.2.1
+
+CRAN release: 2026-12-01
+
+- Compatiblity fix for upcoming R-devel release.
 - [`conflict_scout()`](https://conflicted.r-lib.org/dev/reference/conflict_scout.md)
   refers to the package where the function was defined, for reexported
   functions ([\#93](https://github.com/r-lib/conflicted/issues/93)).
-
 - [`conflict_scout()`](https://conflicted.r-lib.org/dev/reference/conflict_scout.md)
   no longer returns functions whose conflicts have been resolved
   manually or automatically
