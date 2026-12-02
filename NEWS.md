@@ -1,3 +1,5 @@
+# conflicted (development version)
+
 # conflicted 1.2.1
 
 * Compatiblity fix for upcoming R-devel release.
