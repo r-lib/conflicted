@@ -1,5 +1,8 @@
 # conflicted (development version)
 
+* Preferences declared in `.Rprofile` now take effect after R attaches its
+  default packages (#91).
+
 # conflicted 1.2.1
 
 * Compatiblity fix for upcoming R-devel release.
