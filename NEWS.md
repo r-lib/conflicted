@@ -3,6 +3,8 @@
 * Conflicts with packages loaded before conflicted are now removed when those packages are detached (#.
 * conflicted now requires R >= 4.1.0.
 * Conflict preference functions now name the invalid argument and explain its expected type (#103).
+* Preferences declared in `.Rprofile` now take effect after R attaches its
+  default packages (#91).
 * Preferences take effect again: `conflicts_prefer()` and `conflict_prefer()` bind the winner in `.conflicts`, so a package attached in front of it no longer masks it (#95).
 # conflicted 1.2.1
 
