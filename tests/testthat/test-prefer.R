@@ -22,7 +22,10 @@ test_that("length n vector beats listed others", {
 
   conflict_prefer("x1", "pkga", "pkgb", quiet = TRUE)
   expect_equal(prefs_resolve("x1", c("pkga", "pkgb")), "pkga")
-  expect_equal(prefs_resolve("x1", c("pkga", "pkgb", "pkgc")), c("pkga", "pkgc"))
+  expect_equal(
+    prefs_resolve("x1", c("pkga", "pkgb", "pkgc")),
+    c("pkga", "pkgc")
+  )
 })
 
 

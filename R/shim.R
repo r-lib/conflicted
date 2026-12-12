@@ -1,31 +1,24 @@
 shims_bind <- function(env = caller_env()) {
   if (getRversion() >= "3.6.0") {
-    env_bind(env,
-      library = shim_library_3_6,
-      require = shim_require_3_6
-    )
+    env_bind(env, library = shim_library_3_6, require = shim_require_3_6)
   } else {
-    env_bind(env,
-      library = shim_library_3_1,
-      require = shim_require_3_1
-    )
+    env_bind(env, library = shim_library_3_1, require = shim_require_3_1)
   }
-
 }
 
 # library -----------------------------------------------------------------
 
-shim_library_3_1 <- function(package,
-                             help,
-                             pos = 2,
-                             lib.loc = NULL,
-                             character.only = FALSE,
-                             logical.return = FALSE,
-                             warn.conflicts = TRUE,
-                             quietly = FALSE,
-                             verbose = getOption("verbose")
-                             ) {
-
+shim_library_3_1 <- function(
+  package,
+  help,
+  pos = 2,
+  lib.loc = NULL,
+  character.only = FALSE,
+  logical.return = FALSE,
+  warn.conflicts = TRUE,
+  quietly = FALSE,
+  verbose = getOption("verbose")
+) {
   if (!missing(package)) {
     package <- package_name(enquo(package), character.only = character.only)
 
@@ -58,21 +51,21 @@ shim_library_3_1 <- function(package,
 }
 
 if (getRversion() >= "3.6.0") {
-  shim_library_3_6 <- function(package,
-                               help,
-                               pos = 2,
-                               lib.loc = NULL,
-                               character.only = FALSE,
-                               logical.return = FALSE,
-                               warn.conflicts,
-                               quietly = FALSE,
-                               verbose = getOption("verbose"),
-                               mask.ok,
-                               exclude,
-                               include.only,
-                               attach.required = missing(include.only)
-                               ) {
-
+  shim_library_3_6 <- function(
+    package,
+    help,
+    pos = 2,
+    lib.loc = NULL,
+    character.only = FALSE,
+    logical.return = FALSE,
+    warn.conflicts,
+    quietly = FALSE,
+    verbose = getOption("verbose"),
+    mask.ok,
+    exclude,
+    include.only,
+    attach.required = missing(include.only)
+  ) {
     if (!missing(package)) {
       package <- package_name(enquo(package), character.only = character.only)
 
@@ -113,12 +106,13 @@ if (getRversion() >= "3.6.0") {
 
 # require -----------------------------------------------------------------
 
-shim_require_3_1 <- function(package,
-                             lib.loc = NULL,
-                             quietly = FALSE,
-                             warn.conflicts = TRUE,
-                             character.only = FALSE) {
-
+shim_require_3_1 <- function(
+  package,
+  lib.loc = NULL,
+  quietly = FALSE,
+  warn.conflicts = TRUE,
+  character.only = FALSE
+) {
   package <- package_name(enquo(package), character.only = character.only)
 
   conflicts_reset()
@@ -135,17 +129,17 @@ shim_require_3_1 <- function(package,
 }
 
 if (getRversion() >= "3.6.0") {
-  shim_require_3_6 <- function(package,
-                               lib.loc = NULL,
-                               quietly = FALSE,
-                               warn.conflicts,
-                               character.only = FALSE,
-                               mask.ok,
-                               exclude,
-                               include.only,
-                               attach.required = missing(include.only)
-                               ) {
-
+  shim_require_3_6 <- function(
+    package,
+    lib.loc = NULL,
+    quietly = FALSE,
+    warn.conflicts,
+    character.only = FALSE,
+    mask.ok,
+    exclude,
+    include.only,
+    attach.required = missing(include.only)
+  ) {
     package <- package_name(enquo(package), character.only = character.only)
 
     conflicts_reset()

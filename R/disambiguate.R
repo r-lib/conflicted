@@ -19,8 +19,9 @@ disambiguate_infix <- function(name, pkgs) {
   force(pkgs)
 
   function(value) {
-    if (from_save(sys.calls()))
+    if (from_save(sys.calls())) {
       return(NULL)
+    }
 
     prefer <- prefer_bullets(pkgs, name)
 
@@ -37,8 +38,9 @@ disambiguate_prefix <- function(name, pkgs) {
   force(pkgs)
 
   function(value) {
-    if (from_save(sys.calls()))
+    if (from_save(sys.calls())) {
       return(NULL)
+    }
 
     bt_name <- backtick(name)
 
@@ -87,8 +89,13 @@ prefer_bullets <- function(pkgs, name) {
 
 is_infix_fun <- function(name) {
   base <- c(
-    ":", "::", ":::", "$", "@", "^", "*", "/", "+", "-", ">", ">=",
-    "<", "<=", "==", "!=", "!", "&", "&&", "|", "||", "~", "<-", "<<-"
+    ":",
+    c("::", ":::"),
+    c("$", "@"),
+    c("^", "*", "/", "+", "-"),
+    c(">", ">=", "<", "<=", "==", "!="),
+    c("!", "&", "&&", "|", "||"),
+    c("~", "<-", "<<-")
   )
   name %in% base || grepl("^%.*%$", name)
 }
@@ -101,8 +108,9 @@ from_save <- function(calls) {
   }
 
   for (call in calls) {
-    if (is_save(call))
+    if (is_save(call)) {
       return(TRUE)
+    }
   }
 
   FALSE

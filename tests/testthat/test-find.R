@@ -91,5 +91,4 @@ test_that("returns FALSE for weird inputs", {
     .Deprecated(1)
   }
   expect_false(has_moved(obj = mean))
-
 })

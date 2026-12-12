@@ -61,7 +61,7 @@ test_that("package_name mimics library", {
   expect_equal(package_name(quo(x), TRUE), "ggplot2")
 })
 
-test_that("package_name throws errors with invalid names" ,{
+test_that("package_name throws errors with invalid names", {
   package_name_ <- function(x) {
     package_name(quo(x), character.only = TRUE)
   }
