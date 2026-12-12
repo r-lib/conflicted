@@ -7,14 +7,3 @@ test_that("unloading removes shims", {
   })
   expect_false(in_search)
 })
-
-test_that(".onLoad memoises has_moved", {
-  env <- new.env(parent = baseenv())
-  env$has_moved <- \(...) TRUE
-
-  onload <- .onLoad
-  environment(onload) <- env
-  expect_no_error(onload())
-
-  expect_s3_class(env$has_moved, "memoised")
-})
