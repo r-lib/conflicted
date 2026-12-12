@@ -72,7 +72,7 @@ canonical_objs <- function(objs, name) {
         canonical_obj <- getExportedValue(canonical_pkg, name)
         set_names(list(canonical_obj), canonical_pkg)
       },
-      error = function(e) NULL
+      error = \(e) NULL
     )
 
     # Error getting name or exported value?

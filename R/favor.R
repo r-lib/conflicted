@@ -37,8 +37,8 @@ conflicts_prefer <- function(..., .quiet = FALSE) {
     )
   }
 
-  pkgs <- vapply(calls, function(x) as.character(x[[2]]), character(1))
-  funs <- vapply(calls, function(x) as.character(x[[3]]), character(1))
+  pkgs <- vapply(calls, \(x) as.character(x[[2]]), character(1))
+  funs <- vapply(calls, \(x) as.character(x[[3]]), character(1))
 
   for (i in seq_along(calls)) {
     conflict_preference_register(funs[[i]], pkgs[[i]], quiet = .quiet)
