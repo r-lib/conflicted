@@ -31,17 +31,23 @@ pkg_data <- function(x) {
   ns <- ns_env(x)
   lazy_data <- .getNamespaceInfo(ns, "lazydata")
 
-  if (is.null(lazy_data))
+  if (is.null(lazy_data)) {
     return(character())
+  }
 
   env_names(lazy_data)
 }
 
 base_packages <- c(
-  "base", "datasets", "grDevices", "graphics", "methods", "stats", "utils"
+  "base",
+  "datasets",
+  "grDevices",
+  "graphics",
+  "methods",
+  "stats",
+  "utils"
 )
 
 pkgs_base <- function(x) {
   all(x %in% base_packages)
 }
-

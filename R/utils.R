@@ -1,5 +1,7 @@
 invert <- function(x) {
-  if (length(x) == 0) return()
+  if (length(x) == 0) {
+    return()
+  }
   stacked <- utils::stack(x)
   tapply(as.character(stacked$ind), stacked$values, list)
 }
@@ -18,7 +20,9 @@ on_detach <- function(pkg, fun) {
 
   done <- FALSE
   call_once <- function(...) {
-    if (done) return()
+    if (done) {
+      return()
+    }
     done <<- TRUE
     fun()
   }
@@ -68,9 +72,8 @@ canonical_objs <- function(objs, name) {
         canonical_obj <- getExportedValue(canonical_pkg, name)
         set_names(list(canonical_obj), canonical_pkg)
       },
-      error = function(e) NULL
+      error = \(e) NULL
     )
-
 
     # Error getting name or exported value?
     if (is.null(canonical_obj)) {
