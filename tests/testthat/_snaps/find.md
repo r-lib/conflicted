@@ -35,3 +35,14 @@
       1 conflict
       * `%>%()`: testthat and pipe
 
+# subset conflict reports preserve the total
+
+    Code
+      print(subset)
+    Message
+      3 conflicts
+      * `a()`: pkgc and pkgb
+      * `b()`: pkgb and pkga
+    Output
+      ...
+

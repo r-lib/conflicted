@@ -27,6 +27,38 @@ test_that("superset", {
   expect_equal(superset_principle("rcond", c("base", "Matrix")), character())
 })
 
+test_that("superset handles special cases", {
+  expect_false(is_superset("lag", "dplyr", "stats"))
+
+  superset <- list(
+    mean = \(...) 1,
+    median = \(x, na.rm = FALSE, ...) 1,
+    cor = \(x) 1,
+    var = 10
+  )
+  local_mocked_bindings(
+    getExportedValue = function(pkg, name) {
+      if (pkg == "superset") {
+        superset[[name]]
+      } else {
+        base::getExportedValue(pkg, name)
+      }
+    }
+  )
+
+  expect_true(is_superset("mean", "superset", "base"))
+  expect_true(is_superset("median", "superset", "stats"))
+  expect_false(is_superset("cor", "superset", "stats"))
+  expect_false(is_superset("var", "superset", "stats"))
+})
+
+test_that("multiple non-base packages always conflict", {
+  expect_equal(
+    superset_principle("x", c("base", "pkga", "pkgb")),
+    c("base", "pkga", "pkgb")
+  )
+})
+
 test_that("functions aren't conflicts with non-functions", {
   pkgload::load_all(test_path("funmatch"), quiet = TRUE)
   on.exit(pkgload::unload("funmatch"))
@@ -64,6 +96,17 @@ test_that("using canonical reference", {
   })
 })
 
+test_that("subset conflict reports preserve the total", {
+  report <- new_conflict_report(
+    list(b = c("pkgb", "pkga"), a = c("pkgc", "pkgb")),
+    n = 3
+  )
+  subset <- report[c(2, 1)]
+
+  expect_equal(attr(subset, "n"), 3)
+  expect_snapshot(print(subset))
+})
+
 # moved functions ----------------------------------------------------
 
 test_that(".Deprecated call contains function name", {
@@ -78,17 +121,10 @@ test_that(".Deprecated call contains function name", {
 test_that("returns FALSE for weird inputs", {
   expect_false(has_moved(obj = 20))
   expect_false(has_moved(obj = mean))
-
-  f <- function() {}
-  expect_false(has_moved(obj = mean))
-
-  f <- function() {
-    .Deprecated()
-  }
-  expect_false(has_moved(obj = mean))
-
-  f <- function() {
-    .Deprecated(1)
-  }
-  expect_false(has_moved(obj = mean))
+  expect_false(has_moved("pkg", "f", \() {}))
+  expect_false(has_moved("pkg", "f", \() 1))
+  expect_false(has_moved("pkg", "f", \(x) if (x) 1))
+  expect_false(has_moved("pkg", "f", \() x <- 1))
+  expect_false(has_moved("pkg", "f", \() .Deprecated()))
+  expect_false(has_moved("pkg", "f", \() .Deprecated(1)))
 })

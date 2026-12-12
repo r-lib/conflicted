@@ -47,6 +47,9 @@ imap_chr <- function(.x, .f, ...) {
   set_names(out, names(.x))
 }
 
+# Placeholder binding so testthat can mock the base function
+getExportedValue <- NULL
+
 unique_obj <- function(name, pkgs) {
   objs <- lapply(pkgs, getExportedValue, name)
   names(objs) <- pkgs
@@ -124,11 +127,6 @@ backtick <- function(x) {
   ifelse(x == make.names(x), x, paste0("`", x, "`"))
 }
 
-
-compact <- function(x) {
-  empty <- vapply(x, is_empty, logical(1))
-  x[!empty]
-}
 
 cat_line <- function(...) {
   cat(paste0(..., "\n", collapse = ""))

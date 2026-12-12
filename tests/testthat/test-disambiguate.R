@@ -6,6 +6,35 @@ test_that("error message is informative", {
   })
 })
 
+test_that("conflict_disambiguate() does nothing without packages", {
+  env <- env(existing = 1)
+
+  conflict_disambiguate("x", character(), env)
+
+  expect_identical(env_names(env), "existing")
+})
+
+test_that("conflict_disambiguate() binds a single package directly", {
+  env <- env()
+
+  conflict_disambiguate("mean", "base", env)
+
+  expect_false(env_binding_are_active(env, "mean"))
+  expect_identical(env$mean, base::mean)
+})
+
+test_that("conflict_disambiguate() creates active bindings for conflicts", {
+  env <- env()
+
+  conflict_disambiguate("x", c("a", "b"), env)
+  expect_true(env_binding_are_active(env, "x"))
+  expect_error(env$x, class = "rlang_error")
+
+  conflict_disambiguate("%in%", c("a", "b"), env)
+  expect_true(env_binding_are_active(env, "%in%"))
+  expect_error(env$`%in%`, class = "rlang_error")
+})
+
 test_that("display namespace if not attached", {
   cnds <- callr::r(
     function(is_devel) {
@@ -30,6 +59,26 @@ test_that("display namespace if not attached", {
   })
 })
 
+test_that("disambiguation returns NULL when called from save()", {
+  fake_save <- function(f) {
+    save <- \(...) f()
+    save(x = 1)
+  }
+
+  expect_null(fake_save(disambiguate_prefix("x", c("a", "b"))))
+  expect_null(fake_save(disambiguate_infix("%in%", c("a", "b"))))
+})
+
+test_that("from_save() ignores a bare save() call", {
+  expect_false(from_save(list(quote(save()))))
+  expect_true(from_save(list(quote(save(x, file = "x")))))
+})
+
+test_that("is_infix_fun() recognizes operators", {
+  expect_false(is_infix_fun("mean"))
+  expect_true(is_infix_fun("+"))
+  expect_true(is_infix_fun("%in%"))
+})
 
 test_that("can save active binding without error", {
   env <- env(

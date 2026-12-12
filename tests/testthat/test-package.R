@@ -7,3 +7,12 @@ test_that("pkg_ls() respects exclude", {
   expect_false("r" %in% pkg_ls("callr"))
   pkgload::unload("callr")
 })
+
+test_that("pkg_data() returns empty for packages without data", {
+  expect_equal(pkg_data("base"), character())
+})
+
+test_that("pkgs_base() identifies base packages", {
+  expect_true(pkgs_base(c("base", "stats")))
+  expect_false(pkgs_base(c("base", "dplyr")))
+})
