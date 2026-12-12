@@ -1,6 +1,7 @@
 # conflicted (development version)
 
 * conflicted now requires R >= 4.1.0.
+* Conflict preference functions now name the invalid argument and explain its expected type (#103).
 
 # conflicted 1.2.1
 

@@ -8,6 +8,30 @@ test_that("can register preference over all or selected packages", {
   expect_setequal(prefs_ls(), c("x1", "x2", "x3"))
 })
 
+test_that("invalid preference arguments identify the public argument", {
+  expect_error(conflict_prefer(1, "base"), "`name` must", class = "rlang_error")
+  expect_error(
+    conflict_prefer_all(c("base", "stats")),
+    "`winner` must",
+    class = "rlang_error"
+  )
+  expect_error(
+    conflict_prefer_matching(NA_character_, "base"),
+    "`pattern` must",
+    class = "rlang_error"
+  )
+  expect_error(
+    conflict_prefer_all("base", losers = 1),
+    "`losers` must",
+    class = "rlang_error"
+  )
+  expect_error(
+    conflict_prefer("mean", "base", quiet = NA),
+    "`quiet` must",
+    class = "rlang_error"
+  )
+})
+
 # resolution --------------------------------------------------------------
 
 test_that("length 1 vector beats all comers", {

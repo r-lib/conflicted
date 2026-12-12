@@ -36,6 +36,11 @@
 #' conflict_prefer_all("tidylog", "dtplyr")
 #' }
 conflict_prefer <- function(name, winner, losers = NULL, quiet = FALSE) {
+  check_string(name, allow_empty = FALSE)
+  check_string(winner, allow_empty = FALSE)
+  check_character(losers, allow_null = TRUE)
+  check_bool(quiet)
+
   conflict_preference_register(name, winner, losers = losers, quiet = quiet)
   conflicts_register_if_needed(winner)
 }
@@ -46,10 +51,6 @@ conflict_preference_register <- function(
   losers = NULL,
   quiet = FALSE
 ) {
-  stopifnot(is.character(name), length(name) == 1)
-  stopifnot(is.character(winner), length(winner) == 1)
-  stopifnot(is.null(losers) || is.character(losers))
-
   if (env_has(prefs, name)) {
     if (!quiet) {
       cli::cli_inform(
@@ -88,6 +89,11 @@ conflict_prefer_matching <- function(
   losers = NULL,
   quiet = FALSE
 ) {
+  check_string(pattern)
+  check_string(winner, allow_empty = FALSE)
+  check_character(losers, allow_null = TRUE)
+  check_bool(quiet)
+
   names <- grep(pattern, sort(pkg_ls(winner)), value = TRUE)
   names <- losers_intersect(names, losers)
 
@@ -101,6 +107,10 @@ conflict_prefer_matching <- function(
 #' @export
 #' @rdname conflict_prefer
 conflict_prefer_all <- function(winner, losers = NULL, quiet = FALSE) {
+  check_string(winner, allow_empty = FALSE)
+  check_character(losers, allow_null = TRUE)
+  check_bool(quiet)
+
   names <- sort(pkg_ls(winner))
   names <- losers_intersect(names, losers)
 

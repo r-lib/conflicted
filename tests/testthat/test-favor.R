@@ -16,3 +16,11 @@ test_that("errors if invalid form", {
     conflicts_prefer(dplyr::filter(a = 1))
   })
 })
+
+test_that("invalid quiet settings identify the public argument", {
+  expect_error(
+    conflicts_prefer(.quiet = NA),
+    "`.quiet` must",
+    class = "rlang_error"
+  )
+})

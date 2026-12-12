@@ -19,7 +19,7 @@ Depends:
 Imports: 
     cli (>= 3.4.0),
     memoise,
-    rlang (>= 1.0.0)
+    rlang (>= 1.1.0)
 Suggests: 
     callr,
     covr,
