@@ -127,13 +127,13 @@ is_superset <- function(fun, pkg, base) {
     return(FALSE)
   }
 
-  pkg_obj <- get_exported_value(pkg, fun)
+  pkg_obj <- getExportedValue(pkg, fun)
   # If it's a genericFunction, assume the author know's what they're doing
   if (methods::is(pkg_obj, "genericFunction")) {
     return(TRUE)
   }
 
-  base_obj <- get_exported_value(base, fun)
+  base_obj <- getExportedValue(base, fun)
   if (!is.function(pkg_obj) || !is.function(base_obj)) {
     return(FALSE)
   }

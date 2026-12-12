@@ -28,6 +28,8 @@ test_that("superset", {
 })
 
 test_that("superset handles special cases", {
+  expect_false(is_superset("lag", "dplyr", "stats"))
+
   superset <- list(
     mean = \(...) 1,
     median = \(x, na.rm = FALSE, ...) 1,
@@ -35,7 +37,7 @@ test_that("superset handles special cases", {
     var = 10
   )
   local_mocked_bindings(
-    get_exported_value = function(pkg, name) {
+    getExportedValue = function(pkg, name) {
       if (pkg == "superset") {
         superset[[name]]
       } else {
@@ -44,7 +46,6 @@ test_that("superset handles special cases", {
     }
   )
 
-  expect_false(is_superset("lag", "dplyr", "stats"))
   expect_true(is_superset("mean", "superset", "base"))
   expect_true(is_superset("median", "superset", "stats"))
   expect_false(is_superset("cor", "superset", "stats"))
