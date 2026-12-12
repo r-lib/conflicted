@@ -2,6 +2,8 @@
 
 ## conflicted (development version)
 
+- conflicted now requires R \>= 4.1.0.
+
 ## conflicted 1.2.1
 
 CRAN release: 2026-12-01
