@@ -1,0 +1,4 @@
+export(cor)
+export(mean)
+export(median)
+export(var)

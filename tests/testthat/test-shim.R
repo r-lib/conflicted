@@ -44,12 +44,13 @@ test_that("shimmed help returns same as unshimmed", {
 })
 
 test_that("shimmed library() returns same as unshimmed", {
-  # skip on CRAN because library() returns list of all installed packages
-  # which might be changing in the background as other packages are installed
-  skip_on_cran()
   shims_bind()
+  lib <- withr::local_tempdir()
 
-  expect_equal(library(), base::library())
+  expect_equal(
+    suppressWarnings(library(lib.loc = lib)),
+    suppressWarnings(base::library(lib.loc = lib))
+  )
 })
 
 # package_name ------------------------------------------------------------
@@ -61,7 +62,7 @@ test_that("package_name mimics library", {
   expect_equal(package_name(quo(x), TRUE), "ggplot2")
 })
 
-test_that("package_name throws errors with invalid names" ,{
+test_that("package_name throws errors with invalid names", {
   package_name_ <- function(x) {
     package_name(quo(x), character.only = TRUE)
   }
