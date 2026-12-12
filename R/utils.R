@@ -47,6 +47,10 @@ imap_chr <- function(.x, .f, ...) {
   set_names(out, names(.x))
 }
 
+get_exported_value <- function(pkg, name) {
+  getExportedValue(pkg, name)
+}
+
 unique_obj <- function(name, pkgs) {
   objs <- lapply(pkgs, getExportedValue, name)
   names(objs) <- pkgs

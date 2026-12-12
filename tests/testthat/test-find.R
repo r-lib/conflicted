@@ -28,13 +28,21 @@ test_that("superset", {
 })
 
 test_that("superset handles special cases", {
-  pkgload::load_all(
-    test_path("superset"),
-    quiet = TRUE,
-    export_all = FALSE,
-    attach = FALSE
+  superset <- list(
+    mean = \(...) 1,
+    median = \(x, na.rm = FALSE, ...) 1,
+    cor = \(x) 1,
+    var = 10
   )
-  withr::defer(pkgload::unload("superset"))
+  local_mocked_bindings(
+    get_exported_value = function(pkg, name) {
+      if (pkg == "superset") {
+        superset[[name]]
+      } else {
+        base::getExportedValue(pkg, name)
+      }
+    }
+  )
 
   expect_false(is_superset("lag", "dplyr", "stats"))
   expect_true(is_superset("mean", "superset", "base"))
