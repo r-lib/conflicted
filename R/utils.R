@@ -125,11 +125,6 @@ backtick <- function(x) {
 }
 
 
-compact <- function(x) {
-  empty <- vapply(x, is_empty, logical(1))
-  x[!empty]
-}
-
 cat_line <- function(...) {
   cat(paste0(..., "\n", collapse = ""))
 }
