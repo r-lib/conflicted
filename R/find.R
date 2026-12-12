@@ -42,8 +42,9 @@ conflict_scout <- function(pkgs = NULL) {
 
   # apply declared user preferences
   for (fun in ls(prefs)) {
-    if (!has_name(conflicts, fun))
+    if (!has_name(conflicts, fun)) {
       next
+    }
 
     conflicts[[fun]] <- prefs_resolve(fun, conflicts[[fun]])
   }
@@ -118,13 +119,13 @@ function_lookup <- function(fun, pkgs) {
   } else {
     pkgs
   }
-
 }
 
 is_superset <- function(fun, pkg, base) {
   # Special case dplyr::lag() which looks like it should agree
-  if (pkg == "dplyr" && fun == "lag")
+  if (pkg == "dplyr" && fun == "lag") {
     return(FALSE)
+  }
 
   pkg_obj <- getExportedValue(pkg, fun)
   # If it's a genericFunction, assume the author know's what they're doing
@@ -133,16 +134,18 @@ is_superset <- function(fun, pkg, base) {
   }
 
   base_obj <- getExportedValue(base, fun)
-  if (!is.function(pkg_obj) || !is.function(base_obj))
+  if (!is.function(pkg_obj) || !is.function(base_obj)) {
     return(FALSE)
+  }
 
   # Assume any function that just takes ... passes them on appropriately,
   # like BiocGenerics::table()
   args_pkg <- names(fn_fmls(pkg_obj))
-  if (identical(args_pkg, "..."))
+  if (identical(args_pkg, "...")) {
     return(TRUE)
+  }
 
-  if (is.primitive(base_obj)){
+  if (is.primitive(base_obj)) {
     return(FALSE)
   }
 
@@ -169,18 +172,22 @@ has_moved <- function(pkg, fun, obj = NULL) {
   }
 
   body <- body(obj)
-  if (length(body) < 2 || !is_call(body, "{"))
+  if (length(body) < 2 || !is_call(body, "{")) {
     return(FALSE)
+  }
 
-  if (!is_call(body[[2]], ".Deprecated"))
+  if (!is_call(body[[2]], ".Deprecated")) {
     return(FALSE)
+  }
 
-  if (length(body[[2]]) < 2)
+  if (length(body[[2]]) < 2) {
     return(FALSE)
+  }
 
   new <- body[[2]][[2]]
-  if (!is.character(new))
+  if (!is.character(new)) {
     return(FALSE)
+  }
 
   grepl(paste0("::", fun), new)
 }
