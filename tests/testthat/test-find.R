@@ -121,28 +121,10 @@ test_that(".Deprecated call contains function name", {
 test_that("returns FALSE for weird inputs", {
   expect_false(has_moved(obj = 20))
   expect_false(has_moved(obj = mean))
-
-  f <- \() {}
-  expect_false(has_moved("pkg", "f", f))
-
-  f <- \() 1
-  expect_false(has_moved("pkg", "f", f))
-
-  f <- \(x) if (x) 1
-  expect_false(has_moved("pkg", "f", f))
-
-  f <- function() {
-    x <- 1
-  }
-  expect_false(has_moved("pkg", "f", f))
-
-  f <- function() {
-    .Deprecated()
-  }
-  expect_false(has_moved("pkg", "f", f))
-
-  f <- function() {
-    .Deprecated(1)
-  }
-  expect_false(has_moved("pkg", "f", f))
+  expect_false(has_moved("pkg", "f", \() {}))
+  expect_false(has_moved("pkg", "f", \() 1))
+  expect_false(has_moved("pkg", "f", \(x) if (x) 1))
+  expect_false(has_moved("pkg", "f", \() x <- 1))
+  expect_false(has_moved("pkg", "f", \() .Deprecated()))
+  expect_false(has_moved("pkg", "f", \() .Deprecated(1)))
 })
