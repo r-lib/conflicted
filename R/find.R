@@ -19,6 +19,12 @@
 #' @examples
 #' conflict_scout()
 conflict_scout <- function(pkgs = NULL) {
+  conflicts <- conflicts_find(pkgs)
+  conflicts <- conflicts[lengths(conflicts) > 1]
+  new_conflict_report(conflicts)
+}
+
+conflicts_find <- function(pkgs = NULL) {
   pkgs <- pkgs %||% pkgs_attached()
   objs <- lapply(pkgs, pkg_ls)
   names(objs) <- pkgs
@@ -49,10 +55,7 @@ conflict_scout <- function(pkgs = NULL) {
     conflicts[[fun]] <- prefs_resolve(fun, conflicts[[fun]])
   }
 
-  # remove all non-conflicts from the list
-  conflicts <- conflicts[lengths(conflicts) > 1]
-
-  new_conflict_report(conflicts)
+  conflicts
 }
 
 new_conflict_report <- function(conflicts, n = length(conflicts)) {

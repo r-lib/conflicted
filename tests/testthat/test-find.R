@@ -87,6 +87,19 @@ test_that("preferences are obeyed", {
   })
 })
 
+test_that("preferred functions are bound when conflicts are registered", {
+  pkgload::load_all(test_path("prefs"), quiet = TRUE)
+  withr::defer(pkgload::unload("prefs"))
+  on.exit(prefs_reset(), add = TRUE)
+  on.exit(conflicts_reset(), add = TRUE)
+
+  conflict_prefer("set_names", "rlang", quiet = TRUE)
+  env <- conflicts_register(c("rlang", "prefs"))
+
+  expect_named(conflict_scout(c("rlang", "prefs")), character())
+  expect_identical(env_get(env, "set_names"), rlang::set_names)
+})
+
 test_that("using canonical reference", {
   pkgload::load_all(test_path("pipe"), quiet = TRUE)
   withr::defer(pkgload::unload("pipe"))
