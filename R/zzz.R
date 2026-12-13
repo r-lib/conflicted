@@ -4,6 +4,15 @@
 
 .onAttach <- function(...) {
   conflicts_register()
+  conflicts_register_detach()
+}
+
+conflicts_register_detach <- function(pkgs = pkgs_attached()) {
+  pkgs <- setdiff(pkgs, c("base", "conflicted"))
+
+  lapply(pkgs, function(pkg) {
+    on_detach(pkg, \() conflicts_remove(pkg))
+  })
 }
 
 # This should really be done on .onDetach(), but because it's called inside of
