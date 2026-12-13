@@ -2,7 +2,7 @@
 
 * conflicted now requires R >= 4.1.0.
 * Conflict preference functions now name the invalid argument and explain its expected type (#103).
-
+* Preferences take effect again: `conflicts_prefer()` and `conflict_prefer()` bind the winner in `.conflicts`, so a package attached in front of it no longer masks it (#95).
 # conflicted 1.2.1
 
 * Compatiblity fix for upcoming R-devel release.
