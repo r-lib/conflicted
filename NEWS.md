@@ -1,14 +1,14 @@
 # conflicted (development version)
 
-* Conflicts with packages loaded before conflicted are now removed when those packages are detached (#.
 * conflicted now requires R >= 4.1.0.
-* Conflict preference functions now name the invalid argument and explain its expected type (#103).
-* Preferences declared in `.Rprofile` now take effect after R attaches its
-  default packages (#91).
-* Preferences take effect again: `conflicts_prefer()` and `conflict_prefer()` bind the winner in `.conflicts`, so a package attached in front of it no longer masks it (#95).
+* Conflicts with packages loaded before conflicted are now removed when those packages are detached (#123).
+* Preferences declared in `.Rprofile` now take effect after R attaches its default packages (#91).
+* `conflict_prefer()` and friends now name the invalid argument and explain its expected type (#103).
+* `conflicts_prefer()` and `conflict_prefer()` work once again (#95).
+
 # conflicted 1.2.1
 
-* Compatiblity fix for upcoming R-devel release.
+* Compatibility fix for upcoming R-devel release.
 * `conflict_scout()` refers to the package where the function was defined,
   for reexported functions (#93).
 * `conflict_scout()` no longer returns functions whose conflicts have been
@@ -30,7 +30,7 @@
 
 # conflicted 1.1.0
 
-* New `conflicted_prefer_all()` and `conflicted_prefer_matching()` to
+* New `conflict_prefer_all()` and `conflict_prefer_matching()` to
   prefer functions en masse (#51).
 
 * Improvements to conflict detection and resolution:
