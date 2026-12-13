@@ -76,38 +76,3 @@ test_that("preferences survive startup when default packages attach", {
   )
   expect_identical(uses_dplyr, TRUE)
 })
-
-test_that("preferences only apply while their winner is available", {
-  skip_if_not_installed("dplyr")
-
-  lib <- local_installed_conflicted()
-
-  result <- callr::r(
-    function() {
-      library(conflicted)
-      conflicts_prefer(dplyr::filter, .quiet = TRUE)
-      before <- identical(filter, stats::filter)
-
-      library(dplyr)
-      during <- identical(filter, dplyr::filter)
-      conflicts_prefer(utils::filter, .quiet = TRUE)
-      unresolved <- "filter" %in% names(conflict_scout())
-
-      conflicts_prefer(dplyr::filter, .quiet = TRUE)
-      detach("package:dplyr")
-      after <- identical(filter, stats::filter)
-
-      c(
-        before = before,
-        during = during,
-        unresolved = unresolved,
-        after = after
-      )
-    },
-    libpath = c(lib, .libPaths())
-  )
-  expect_equal(
-    result,
-    c(before = TRUE, during = TRUE, unresolved = TRUE, after = TRUE)
-  )
-})

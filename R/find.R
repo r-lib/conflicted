@@ -48,14 +48,14 @@ conflicts_find <- function(pkgs = NULL) {
 
   # apply declared user preferences
   for (fun in ls(prefs)) {
-    if (!has_name(conflicts, fun) || !prefs[[fun]][[1L]] %in% index[[fun]]) {
+    if (!has_name(conflicts, fun)) {
       next
     }
 
     conflicts[[fun]] <- prefs_resolve(fun, conflicts[[fun]])
   }
 
-  conflicts[lengths(conflicts) > 0L]
+  conflicts
 }
 
 new_conflict_report <- function(conflicts, n = length(conflicts)) {
