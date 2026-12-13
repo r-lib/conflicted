@@ -29,7 +29,7 @@ register_attach_hooks <- function() {
 }
 
 register_attach_hook <- function(pkg) {
-  setHook(packageEvent(pkg, "attach"), \(...) {
+  setHook(packageEvent(pkg, "attach"), function(...) {
     if (conflicts_attached()) {
       conflicts_register()
     }
@@ -43,14 +43,11 @@ register_detach_hooks <- function(pkgs = pkgs_attached()) {
 }
 
 register_detach_hook <- function(pkg) {
-  setHook(
-    packageEvent(pkg, "detach"),
-    function(...) {
-      # Called before the package is removed from the search path
-      remaining <- setdiff(pkgs_attached(), pkg)
-      if (conflicts_attached()) {
-        conflicts_register(remaining)
-      }
+  setHook(packageEvent(pkg, "detach"), function(...) {
+    # Called before the package is removed from the search path
+    remaining <- setdiff(pkgs_attached(), pkg)
+    if (conflicts_attached()) {
+      conflicts_register(remaining)
     }
-  )
+  })
 }
