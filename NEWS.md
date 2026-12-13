@@ -1,5 +1,6 @@
 # conflicted (development version)
 
+* Conflicts with packages loaded before conflicted are now removed when those packages are detached (#.
 * conflicted now requires R >= 4.1.0.
 * Conflict preference functions now name the invalid argument and explain its expected type (#103).
 
