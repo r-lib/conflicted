@@ -45,7 +45,9 @@ test_that("shimmed help returns same as unshimmed", {
 
 test_that("shimmed library() returns same as unshimmed", {
   shims_bind()
-  lib <- withr::local_tempdir()
+  lib <- tempfile()
+  dir.create(lib)
+  defer(unlink(lib, recursive = TRUE))
 
   expect_equal(
     suppressWarnings(library(lib.loc = lib)),

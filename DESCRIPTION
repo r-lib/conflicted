@@ -27,8 +27,7 @@ Suggests:
     Matrix,
     methods,
     pkgload,
-    testthat (>= 3.0.0),
-    withr
+    testthat (>= 3.0.0)
 Config/Needs/website: tidyverse/tidytemplate
 Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
