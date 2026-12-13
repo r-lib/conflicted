@@ -1,9 +1,9 @@
 test_that("can register preference over all or selected packages", {
   local_prefs()
 
-  conflict_prefer("x1", "pkga", quiet = TRUE)
-  conflict_prefer("x2", "pkga", "pkgb", quiet = TRUE)
-  conflict_prefer("x3", "pkga", c("pkgb", "pkgc"), quiet = TRUE)
+  conflict_preference_register("x1", "pkga", quiet = TRUE)
+  conflict_preference_register("x2", "pkga", "pkgb", quiet = TRUE)
+  conflict_preference_register("x3", "pkga", c("pkgb", "pkgc"), quiet = TRUE)
 
   expect_setequal(prefs_ls(), c("x1", "x2", "x3"))
 })
@@ -12,6 +12,8 @@ test_that("conflict_prefer() checks its inputs", {
   expect_snapshot(error = TRUE, {
     conflict_prefer(1, "base")
     conflict_prefer("mean", "base", quiet = NA)
+    conflict_prefer("mean", "notapackage")
+    conflict_prefer("notafunction", "base")
   })
 })
 
@@ -33,14 +35,14 @@ test_that("conflict_prefer_matching() checks its inputs", {
 test_that("length 1 vector beats all comers", {
   local_prefs()
 
-  conflict_prefer("x1", "pkga", quiet = TRUE)
+  conflict_preference_register("x1", "pkga", quiet = TRUE)
   expect_equal(prefs_resolve("x1"), "pkga")
 })
 
 test_that("length n vector beats listed others", {
   local_prefs()
 
-  conflict_prefer("x1", "pkga", "pkgb", quiet = TRUE)
+  conflict_preference_register("x1", "pkga", "pkgb", quiet = TRUE)
   expect_equal(prefs_resolve("x1", c("pkga", "pkgb")), "pkga")
   expect_equal(
     prefs_resolve("x1", c("pkga", "pkgb", "pkgc")),
@@ -55,9 +57,9 @@ test_that("useful messages for specific preferences", {
   local_prefs()
 
   expect_snapshot({
-    conflict_prefer("mean", "canoodle", c("noodle", "doodle"))
-    conflict_prefer("mean", "canoodle", "boodle")
-    conflict_prefer("+", "canoodle")
+    conflict_preference_register("mean", "canoodle", c("noodle", "doodle"))
+    conflict_preference_register("mean", "canoodle", "boodle")
+    conflict_preference_register("+", "canoodle")
   })
 })
 

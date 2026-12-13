@@ -32,3 +32,16 @@
       Error in `conflicts_prefer()`:
       ! `.quiet` must be `TRUE` or `FALSE`, not `NA`.
 
+# conflicts_prefer() checks that functions are exported
+
+    Code
+      conflicts_prefer(base::mean, notapackage::mean)
+    Condition
+      Error in `conflicts_prefer()`:
+      ! notapackage is not installed.
+    Code
+      conflicts_prefer(base::mean, base::notafunction)
+    Condition
+      Error in `conflicts_prefer()`:
+      ! base doesn't export `notafunction()`.
+

@@ -22,3 +22,13 @@ test_that("conflicts_prefer() checks its inputs", {
     conflicts_prefer(.quiet = NA)
   })
 })
+
+test_that("conflicts_prefer() checks that functions are exported", {
+  local_prefs()
+
+  expect_snapshot(error = TRUE, {
+    conflicts_prefer(base::mean, notapackage::mean)
+    conflicts_prefer(base::mean, base::notafunction)
+  })
+  expect_equal(prefs_ls(), character())
+})
