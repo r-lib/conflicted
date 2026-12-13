@@ -4,14 +4,12 @@
   # Default packages attach after .Rprofile, via base::require() which
   # bypasses our shims, so rebuild as each remaining one attaches.
   pending <- setdiff(getOption("defaultPackages"), .packages())
-  for (pkg in pending) {
-    setHook(packageEvent(pkg, "attach"), \(...) conflicts_refresh())
-  }
+  register_attach_hooks(pending)
 }
 
 .onAttach <- function(...) {
   conflicts_register()
-  conflicts_register_detach_hooks()
+  register_detach_hooks()
 }
 
 # This should really be done on .onDetach(), but because it's called inside of
@@ -22,18 +20,36 @@
   conflicts_reset()
 }
 
-conflicts_register_detach_hooks <- function(pkgs = pkgs_attached()) {
-  pkgs <- setdiff(pkgs, c("base", "conflicted"))
-  lapply(pkgs, function(pkg) {
-    # Called before the package is removed from the search path
-    hook <- \(...) conflicts_refresh(setdiff(pkgs_attached(), pkg))
-    setHook(packageEvent(pkg, "detach"), hook)
-  })
+# Hooks ----------------------------------------------------------------------
+
+register_attach_hooks <- function(pkgs = pkgs_attached()) {
+  lapply(pkgs, \(pkg) register_attach_hook(pkg))
   invisible()
 }
 
-conflicts_refresh <- function(pkgs = pkgs_attached()) {
-  if (conflicts_attached()) {
-    conflicts_register(pkgs)
-  }
+register_attach_hook <- function(pkg) {
+  setHook(packageEvent(pkg, "attach"), \(...) {
+    if (conflicts_attached()) {
+      conflicts_register()
+    }
+  })
+}
+
+register_detach_hooks <- function(pkgs = pkgs_attached()) {
+  pkgs <- setdiff(pkgs, c("base", "conflicted"))
+  lapply(pkgs, \(pkg) register_detach_hook(pkg))
+  invisible()
+}
+
+register_detach_hook <- function(pkg) {
+  setHook(
+    packageEvent(pkg, "detach"),
+    function(...) {
+      # Called before the package is removed from the search path
+      remaining <- setdiff(pkgs_attached(), pkg)
+      if (conflicts_attached()) {
+        conflicts_register(remaining)
+      }
+    }
+  )
 }

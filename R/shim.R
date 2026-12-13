@@ -24,7 +24,7 @@ shim_library_3_6 <- function(
 
     conflicts_reset()
     defer(conflicts_register())
-    conflicts_register_detach_hooks(package)
+    register_detach_hook(package)
 
     library(
       package,
@@ -71,7 +71,7 @@ shim_require_3_6 <- function(
 
   conflicts_reset()
   defer(conflicts_register())
-  conflicts_register_detach_hooks(package)
+  register_detach_hook(package)
 
   require(
     package,
