@@ -51,16 +51,18 @@ conflict_prefer_all(winner, losers = NULL, quiet = FALSE)
 ``` r
 # Prefer over all other packages
 conflict_prefer("filter", "dplyr")
-#> [conflicted] Will prefer dplyr::filter over any other package.
+#> [conflicted] Will prefer dplyr::filter over any other package (once
+#> attached).
 
 # Prefer over specified package or packages
 conflict_prefer("filter", "dplyr", "base")
 #> [conflicted] Removing existing preference.
-#> [conflicted] Will prefer dplyr::filter over base::filter.
+#> [conflicted] Will prefer dplyr::filter over base::filter (once
+#> attached).
 conflict_prefer("filter", "dplyr", c("base", "filtration"))
 #> [conflicted] Removing existing preference.
 #> [conflicted] Will prefer dplyr::filter over base::filter and
-#> filtration::filter.
+#> filtration::filter (once attached).
 
 # Prefer many functions that match a pattern
 if (FALSE) { # \dontrun{

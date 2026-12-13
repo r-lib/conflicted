@@ -12,9 +12,16 @@
 - [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
   and friends now name the invalid argument and explain its expected
   type ([\#103](https://github.com/r-lib/conflicted/issues/103)).
-- [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
+- [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
   and
-  [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
+  [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
+  now error if the preferred package isn’t installed or doesn’t export
+  the function. The preference message now says when the preference will
+  only take effect once the package is attached
+  ([\#92](https://github.com/r-lib/conflicted/issues/92)).
+- [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
+  and
+  [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
   work once again
   ([\#95](https://github.com/r-lib/conflicted/issues/95)).
 

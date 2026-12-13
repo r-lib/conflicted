@@ -40,7 +40,9 @@
 <li>
 <code><a href="../reference/conflict_prefer.html">conflict_prefer()</a></code> and friends now name the invalid argument and explain its expected type (<a href="https://github.com/r-lib/conflicted/issues/103" class="external-link">#103</a>).</li>
 <li>
-<code><a href="../reference/conflicts_prefer.html">conflicts_prefer()</a></code> and <code><a href="../reference/conflict_prefer.html">conflict_prefer()</a></code> work once again (<a href="https://github.com/r-lib/conflicted/issues/95" class="external-link">#95</a>).</li>
+<code><a href="../reference/conflict_prefer.html">conflict_prefer()</a></code> and <code><a href="../reference/conflicts_prefer.html">conflicts_prefer()</a></code> now error if the preferred package isn’t installed or doesn’t export the function. The preference message now says when the preference will only take effect once the package is attached (<a href="https://github.com/r-lib/conflicted/issues/92" class="external-link">#92</a>).</li>
+<li>
+<code><a href="../reference/conflict_prefer.html">conflict_prefer()</a></code> and <code><a href="../reference/conflicts_prefer.html">conflicts_prefer()</a></code> work once again (<a href="https://github.com/r-lib/conflicted/issues/95" class="external-link">#95</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.1" id="conflicted-121">conflicted 1.2.1<a class="anchor" aria-label="anchor" href="#conflicted-121"></a></h2><p class="text-muted">CRAN release: 2026-12-01</p>

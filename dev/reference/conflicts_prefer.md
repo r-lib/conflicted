@@ -37,8 +37,10 @@ conflicts_prefer(
   dplyr::lag(),
 )
 #> [conflicted] Removing existing preference.
-#> [conflicted] Will prefer dplyr::filter over any other package.
-#> [conflicted] Will prefer dplyr::lag over any other package.
+#> [conflicted] Will prefer dplyr::filter over any other package (once
+#> attached).
+#> [conflicted] Will prefer dplyr::lag over any other package (once
+#> attached).
 
 # or
 conflicts_prefer(
@@ -46,7 +48,9 @@ conflicts_prefer(
   dplyr::lag,
 )
 #> [conflicted] Removing existing preference.
-#> [conflicted] Will prefer dplyr::filter over any other package.
+#> [conflicted] Will prefer dplyr::filter over any other package (once
+#> attached).
 #> [conflicted] Removing existing preference.
-#> [conflicted] Will prefer dplyr::lag over any other package.
+#> [conflicted] Will prefer dplyr::lag over any other package (once
+#> attached).
 ```
