@@ -91,7 +91,6 @@ test_that("preferred functions are bound when conflicts are registered", {
   pkgload::load_all(test_path("prefs"), quiet = TRUE)
   withr::defer(pkgload::unload("prefs"))
   on.exit(prefs_reset(), add = TRUE)
-  on.exit(conflicts_reset(), add = TRUE)
 
   conflict_prefer("set_names", "rlang", quiet = TRUE)
   env <- conflicts_register(c("rlang", "prefs"))
