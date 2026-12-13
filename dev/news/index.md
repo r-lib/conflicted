@@ -3,18 +3,26 @@
 ## conflicted (development version)
 
 - conflicted now requires R \>= 4.1.0.
+
 - Conflict preference functions now name the invalid argument and
   explain its expected type
   ([\#103](https://github.com/r-lib/conflicted/issues/103)).
 
-## conflicted 1.2.1
-
-CRAN release: 2026-12-01
+- Preferences take effect again:
+  [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
+  and
+  [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
+  bind the winner in `.conflicts`, so a package attached in front of it
+  no longer masks it
+  ([\#95](https://github.com/r-lib/conflicted/issues/95)). \# conflicted
+  1.2.1
 
 - Compatiblity fix for upcoming R-devel release.
+
 - [`conflict_scout()`](https://conflicted.r-lib.org/dev/reference/conflict_scout.md)
   refers to the package where the function was defined, for reexported
   functions ([\#93](https://github.com/r-lib/conflicted/issues/93)).
+
 - [`conflict_scout()`](https://conflicted.r-lib.org/dev/reference/conflict_scout.md)
   no longer returns functions whose conflicts have been resolved
   manually or automatically
