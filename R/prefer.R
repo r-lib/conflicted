@@ -40,9 +40,22 @@ conflict_prefer <- function(name, winner, losers = NULL, quiet = FALSE) {
   check_string(winner, allow_empty = FALSE)
   check_character(losers, allow_null = TRUE)
   check_bool(quiet)
+  check_exported(name, winner)
 
   conflict_preference_register(name, winner, losers = losers, quiet = quiet)
   conflicts_register_if_needed(winner)
+}
+
+check_exported <- function(name, winner, call = caller_env()) {
+  if (!is_installed(winner)) {
+    cli::cli_abort("{.pkg {winner}} is not installed.", call = call)
+  }
+  if (!name %in% getNamespaceExports(winner)) {
+    cli::cli_abort(
+      "{.pkg {winner}} doesn't export {.fn {name}}.",
+      call = call
+    )
+  }
 }
 
 conflict_preference_register <- function(
@@ -62,15 +75,13 @@ conflict_preference_register <- function(
   if (!quiet) {
     full <- style_object(winner, name, winner = TRUE)
     if (is.null(losers)) {
-      cli::cli_inform(
-        "{label_conflicted()} Will prefer {full} over any other package."
-      )
+      msg <- "{label_conflicted()} Will prefer {full} over any other package"
     } else {
       alt <- style_object(losers, name)
-      cli::cli_inform(
-        "{label_conflicted()} Will prefer {full} over {alt}."
-      )
+      msg <- "{label_conflicted()} Will prefer {full} over {alt}"
     }
+    msg <- paste0(msg, if (pkg_attached(winner)) "." else " (once attached).")
+    cli::cli_inform(msg)
   }
 
   env_bind(prefs, !!name := c(winner, losers))

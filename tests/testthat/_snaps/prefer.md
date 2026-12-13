@@ -10,6 +10,16 @@
     Condition
       Error in `conflict_prefer()`:
       ! `quiet` must be `TRUE` or `FALSE`, not `NA`.
+    Code
+      conflict_prefer("mean", "notapackage")
+    Condition
+      Error in `conflict_prefer()`:
+      ! notapackage is not installed.
+    Code
+      conflict_prefer("notafunction", "base")
+    Condition
+      Error in `conflict_prefer()`:
+      ! base doesn't export `notafunction()`.
 
 # conflict_prefer_all() checks its inputs
 
@@ -35,18 +45,29 @@
 # useful messages for specific preferences
 
     Code
-      conflict_prefer("mean", "canoodle", c("noodle", "doodle"))
+      conflict_preference_register("mean", "canoodle", c("noodle", "doodle"))
     Message
-      [conflicted] Will prefer canoodle::mean over noodle::mean and doodle::mean.
+      [conflicted] Will prefer canoodle::mean over noodle::mean and doodle::mean (once attached).
     Code
-      conflict_prefer("mean", "canoodle", "boodle")
+      conflict_preference_register("mean", "canoodle", "boodle")
     Message
       [conflicted] Removing existing preference.
-      [conflicted] Will prefer canoodle::mean over boodle::mean.
+      [conflicted] Will prefer canoodle::mean over boodle::mean (once attached).
     Code
-      conflict_prefer("+", "canoodle")
+      conflict_preference_register("+", "canoodle")
     Message
-      [conflicted] Will prefer canoodle::`+` over any other package.
+      [conflicted] Will prefer canoodle::`+` over any other package (once attached).
+
+# messages show whether the winner is attached
+
+    Code
+      conflict_prefer("mean", "base")
+    Message
+      [conflicted] Will prefer base::mean over any other package.
+    Code
+      conflict_prefer("file_ext", "tools")
+    Message
+      [conflicted] Will prefer tools::file_ext over any other package (once attached).
 
 # can register preference for multiple functions
 
