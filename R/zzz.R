@@ -14,13 +14,14 @@
 
 # This should really be done on .onDetach(), but because it's called inside of
 # detach() it messes up the computation of `pos` inside of `detach()` and it
-# detaches the wrong environment. Hooks are left in place; they're no-ops once
-# .conflicts is gone.
+# detaches the wrong environment.
 .onUnload <- function(...) {
   conflicts_reset()
 }
 
 # Hooks ----------------------------------------------------------------------
+# Hooks are left in place; they're no-ops once .conflicts is gone and it's
+# relatively rare to detach and reattach packages.
 
 register_attach_hooks <- function(pkgs = pkgs_attached()) {
   lapply(pkgs, \(pkg) register_attach_hook(pkg))

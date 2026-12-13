@@ -38,14 +38,19 @@ test_that("detaching package attached before conflicted updates conflicts", {
   )
 })
 
-test_that("unloading removes shims", {
-  # Do in separate process to avoid interferring with tests
-  in_search <- callr::r(function() {
-    library(conflicted)
-    pkgload::unload("conflicted")
-    ".conflicts" %in% search()
-  })
-  expect_false(in_search)
+test_that("detaching and unloading conflicted removes .conflicts", {
+  lib <- local_installed_conflicted()
+
+  res <- callr::r(
+    function() {
+      before <- search()
+      library(conflicted)
+      detach("package:conflicted", unload = TRUE)
+      list(before = before, after = search())
+    },
+    libpath = c(lib, .libPaths())
+  )
+  expect_equal(res$after, res$before)
 })
 
 test_that("preferences survive startup when default packages attach", {
