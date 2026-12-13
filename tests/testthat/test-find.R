@@ -95,6 +95,14 @@ test_that("preferred functions are bound when conflicts are registered", {
   expect_identical(env$set_names, rlang::set_names)
 })
 
+test_that("preferences are ignored when their winner isn't in conflict", {
+  skip_if_not_installed("dplyr")
+  local_prefs()
+
+  conflict_prefer("filter", "utils", quiet = TRUE)
+  expect_equal(conflicts_find(c("dplyr", "stats"))$filter, c("dplyr", "stats"))
+})
+
 test_that("using canonical reference", {
   local_load_all(test_path("pipe"))
 
