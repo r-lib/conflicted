@@ -1,28 +1,7 @@
 test_that("detaching package attached before conflicted updates conflicts", {
   skip_if_not_installed("dplyr")
 
-  lib <- NULL
-  if (!nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_"))) {
-    lib <- tempfile("conflicted-lib-")
-    dir.create(lib)
-    defer(unlink(lib, recursive = TRUE))
-
-    install.packages(
-      pkgload::pkg_path(),
-      lib = lib,
-      repos = NULL,
-      type = "source",
-      dependencies = FALSE,
-      quiet = TRUE,
-      INSTALL_opts = c(
-        "--no-docs",
-        "--no-html",
-        "--no-help",
-        "--no-byte-compile",
-        "--no-test-load"
-      )
-    )
-  }
+  lib <- local_installed_conflicted()
 
   res <- callr::r(
     function() {
@@ -59,12 +38,43 @@ test_that("detaching package attached before conflicted updates conflicts", {
   )
 })
 
-test_that("unloading removes shims", {
-  # Do in separate process to avoid interferring with tests
-  in_search <- callr::r(function() {
-    library(conflicted)
-    pkgload::unload("conflicted")
-    ".conflicts" %in% search()
-  })
-  expect_false(in_search)
+test_that("detaching and unloading conflicted removes .conflicts", {
+  lib <- local_installed_conflicted()
+
+  res <- callr::r(
+    function() {
+      before <- search()
+      library(conflicted)
+      detach("package:conflicted", unload = TRUE)
+      list(before = before, after = search())
+    },
+    libpath = c(lib, .libPaths())
+  )
+  expect_equal(res$after, res$before)
+})
+
+test_that("preferences survive startup when default packages attach", {
+  skip_if_not_installed("dplyr")
+
+  lib <- local_installed_conflicted()
+
+  profile <- tempfile(fileext = ".R")
+  defer(unlink(profile))
+  writeLines(
+    c(
+      "library(dplyr)",
+      "conflicted::conflicts_prefer(dplyr::filter)"
+    ),
+    profile
+  )
+
+  uses_dplyr <- callr::r(
+    function() {
+      identical(filter, dplyr::filter)
+    },
+    libpath = c(lib, .libPaths()),
+    user_profile = TRUE,
+    env = c(R_PROFILE_USER = profile)
+  )
+  expect_identical(uses_dplyr, TRUE)
 })
