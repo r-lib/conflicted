@@ -6,8 +6,7 @@ test_that("conflict_scout prints usefully", {
 })
 
 test_that("primitive functions are never supersets", {
-  pkgload::load_all(test_path("primitive"), quiet = TRUE)
-  on.exit(pkgload::unload("primitive"))
+  local_load_all(test_path("primitive"))
 
   expect_false(is_superset("sum", "primitive", "base"))
   expect_equal(
@@ -60,25 +59,21 @@ test_that("multiple non-base packages always conflict", {
 })
 
 test_that("functions aren't conflicts with non-functions", {
-  pkgload::load_all(test_path("funmatch"), quiet = TRUE)
-  on.exit(pkgload::unload("funmatch"))
+  local_load_all(test_path("funmatch"))
 
   expect_equal(function_lookup("pi", c("base", "funmatch")), character())
   expect_equal(function_lookup("median", c("stats", "funmatch")), character())
 })
 
 test_that("can find conflicts with data", {
-  pkgload::load_all(test_path("data"), quiet = TRUE)
-  on.exit(pkgload::unload("data"))
+  local_load_all(test_path("data"))
 
   expect_named(conflict_scout(c("datasets", "data")), "mtcars")
 })
 
 test_that("preferences are obeyed", {
-  pkgload::load_all(test_path("prefs"), quiet = TRUE)
-  withr::defer(pkgload::unload("prefs"))
-
-  on.exit(prefs_reset(), add = TRUE)
+  local_load_all(test_path("prefs"))
+  local_prefs()
 
   expect_snapshot({
     conflict_scout(c("rlang", "prefs"))
@@ -100,8 +95,7 @@ test_that("preferred functions are bound when conflicts are registered", {
 })
 
 test_that("using canonical reference", {
-  pkgload::load_all(test_path("pipe"), quiet = TRUE)
-  withr::defer(pkgload::unload("pipe"))
+  local_load_all(test_path("pipe"))
 
   expect_snapshot({
     conflict_scout(c("testthat", "dplyr", "pipe"))

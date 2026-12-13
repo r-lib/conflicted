@@ -1,5 +1,5 @@
 test_that("trailing () is optional", {
-  withr::defer(prefs_reset())
+  local_prefs()
 
   expect_snapshot({
     conflicts_prefer(
