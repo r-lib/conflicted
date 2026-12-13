@@ -17,10 +17,8 @@ test_that("errors if invalid form", {
   })
 })
 
-test_that("invalid quiet settings identify the public argument", {
-  expect_error(
-    conflicts_prefer(.quiet = NA),
-    "`.quiet` must",
-    class = "rlang_error"
-  )
+test_that("conflicts_prefer() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflicts_prefer(.quiet = NA)
+  })
 })

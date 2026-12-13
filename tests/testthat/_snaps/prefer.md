@@ -1,3 +1,37 @@
+# conflict_prefer() checks its inputs
+
+    Code
+      conflict_prefer(1, "base")
+    Condition
+      Error in `conflict_prefer()`:
+      ! `name` must be a single string, not the number 1.
+    Code
+      conflict_prefer("mean", "base", quiet = NA)
+    Condition
+      Error in `conflict_prefer()`:
+      ! `quiet` must be `TRUE` or `FALSE`, not `NA`.
+
+# conflict_prefer_all() checks its inputs
+
+    Code
+      conflict_prefer_all(c("base", "stats"))
+    Condition
+      Error in `conflict_prefer_all()`:
+      ! `winner` must be a single string, not a character vector.
+    Code
+      conflict_prefer_all("base", losers = 1)
+    Condition
+      Error in `conflict_prefer_all()`:
+      ! `losers` must be a character vector or `NULL`, not the number 1.
+
+# conflict_prefer_matching() checks its inputs
+
+    Code
+      conflict_prefer_matching(NA_character_, "base")
+    Condition
+      Error in `conflict_prefer_matching()`:
+      ! `pattern` must be a single string, not a character `NA`.
+
 # useful messages for specific preferences
 
     Code

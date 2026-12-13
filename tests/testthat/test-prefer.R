@@ -8,28 +8,24 @@ test_that("can register preference over all or selected packages", {
   expect_setequal(prefs_ls(), c("x1", "x2", "x3"))
 })
 
-test_that("invalid preference arguments identify the public argument", {
-  expect_error(conflict_prefer(1, "base"), "`name` must", class = "rlang_error")
-  expect_error(
-    conflict_prefer_all(c("base", "stats")),
-    "`winner` must",
-    class = "rlang_error"
-  )
-  expect_error(
-    conflict_prefer_matching(NA_character_, "base"),
-    "`pattern` must",
-    class = "rlang_error"
-  )
-  expect_error(
-    conflict_prefer_all("base", losers = 1),
-    "`losers` must",
-    class = "rlang_error"
-  )
-  expect_error(
-    conflict_prefer("mean", "base", quiet = NA),
-    "`quiet` must",
-    class = "rlang_error"
-  )
+test_that("conflict_prefer() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflict_prefer(1, "base")
+    conflict_prefer("mean", "base", quiet = NA)
+  })
+})
+
+test_that("conflict_prefer_all() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflict_prefer_all(c("base", "stats"))
+    conflict_prefer_all("base", losers = 1)
+  })
+})
+
+test_that("conflict_prefer_matching() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflict_prefer_matching(NA_character_, "base")
+  })
 })
 
 # resolution --------------------------------------------------------------

@@ -24,3 +24,11 @@
       Error in `conflicts_prefer()`:
       ! All arguments must be in form `pkg::fun` or `pkg::fun()`.
 
+# conflicts_prefer() checks its inputs
+
+    Code
+      conflicts_prefer(.quiet = NA)
+    Condition
+      Error in `conflicts_prefer()`:
+      ! `.quiet` must be `TRUE` or `FALSE`, not `NA`.
+
