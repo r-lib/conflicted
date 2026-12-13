@@ -63,7 +63,7 @@ test_that("preferences survive startup when default packages attach", {
   writeLines(
     c(
       "library(dplyr)",
-      "conflicted::conflicts_prefer(dplyr::filter, .quiet = TRUE)"
+      "conflicted::conflicts_prefer(dplyr::filter)"
     ),
     profile
   )
@@ -74,10 +74,7 @@ test_that("preferences survive startup when default packages attach", {
     },
     libpath = c(lib, .libPaths()),
     user_profile = TRUE,
-    env = c(
-      R_PROFILE_USER = profile,
-      R_DEFAULT_PACKAGES = "datasets,utils,grDevices,graphics,stats,methods"
-    )
+    env = c(R_PROFILE_USER = profile)
   )
   expect_identical(uses_dplyr, TRUE)
 })
