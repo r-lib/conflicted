@@ -26,6 +26,8 @@
 #'   dplyr::lag,
 #' )
 conflicts_prefer <- function(..., .quiet = FALSE) {
+  check_bool(.quiet)
+
   calls <- exprs(...)
   # accept pkg::fun() or pkg::fun
   calls <- lapply(calls, standardise_call)

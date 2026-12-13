@@ -16,3 +16,9 @@ test_that("errors if invalid form", {
     conflicts_prefer(dplyr::filter(a = 1))
   })
 })
+
+test_that("conflicts_prefer() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflicts_prefer(.quiet = NA)
+  })
+})

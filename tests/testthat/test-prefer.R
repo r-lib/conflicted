@@ -8,6 +8,26 @@ test_that("can register preference over all or selected packages", {
   expect_setequal(prefs_ls(), c("x1", "x2", "x3"))
 })
 
+test_that("conflict_prefer() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflict_prefer(1, "base")
+    conflict_prefer("mean", "base", quiet = NA)
+  })
+})
+
+test_that("conflict_prefer_all() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflict_prefer_all(c("base", "stats"))
+    conflict_prefer_all("base", losers = 1)
+  })
+})
+
+test_that("conflict_prefer_matching() checks its inputs", {
+  expect_snapshot(error = TRUE, {
+    conflict_prefer_matching(NA_character_, "base")
+  })
+})
+
 # resolution --------------------------------------------------------------
 
 test_that("length 1 vector beats all comers", {
