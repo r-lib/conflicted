@@ -3,8 +3,8 @@
     Code
       conflicts_prefer(dplyr::lag, dplyr::filter())
     Message
-      [conflicted] Will prefer dplyr::lag over any other package.
-      [conflicted] Will prefer dplyr::filter over any other package.
+      [conflicted] Will prefer dplyr::lag over any other package (once attached).
+      [conflicted] Will prefer dplyr::filter over any other package (once attached).
 
 # errors if invalid form
 

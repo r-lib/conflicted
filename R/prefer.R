@@ -75,15 +75,13 @@ conflict_preference_register <- function(
   if (!quiet) {
     full <- style_object(winner, name, winner = TRUE)
     if (is.null(losers)) {
-      cli::cli_inform(
-        "{label_conflicted()} Will prefer {full} over any other package."
-      )
+      msg <- "{label_conflicted()} Will prefer {full} over any other package"
     } else {
       alt <- style_object(losers, name)
-      cli::cli_inform(
-        "{label_conflicted()} Will prefer {full} over {alt}."
-      )
+      msg <- "{label_conflicted()} Will prefer {full} over {alt}"
     }
+    msg <- paste0(msg, if (pkg_attached(winner)) "." else " (once attached).")
+    cli::cli_inform(msg)
   }
 
   env_bind(prefs, !!name := c(winner, losers))

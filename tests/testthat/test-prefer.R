@@ -63,6 +63,15 @@ test_that("useful messages for specific preferences", {
   })
 })
 
+test_that("messages show whether the winner is attached", {
+  local_prefs()
+
+  expect_snapshot({
+    conflict_prefer("mean", "base")
+    conflict_prefer("file_ext", "tools")
+  })
+})
+
 test_that("can register preference for multiple functions", {
   local_load_all(test_path("funmatch"), export_all = FALSE)
 

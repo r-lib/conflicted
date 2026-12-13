@@ -47,16 +47,27 @@
     Code
       conflict_preference_register("mean", "canoodle", c("noodle", "doodle"))
     Message
-      [conflicted] Will prefer canoodle::mean over noodle::mean and doodle::mean.
+      [conflicted] Will prefer canoodle::mean over noodle::mean and doodle::mean (once attached).
     Code
       conflict_preference_register("mean", "canoodle", "boodle")
     Message
       [conflicted] Removing existing preference.
-      [conflicted] Will prefer canoodle::mean over boodle::mean.
+      [conflicted] Will prefer canoodle::mean over boodle::mean (once attached).
     Code
       conflict_preference_register("+", "canoodle")
     Message
-      [conflicted] Will prefer canoodle::`+` over any other package.
+      [conflicted] Will prefer canoodle::`+` over any other package (once attached).
+
+# messages show whether the winner is attached
+
+    Code
+      conflict_prefer("mean", "base")
+    Message
+      [conflicted] Will prefer base::mean over any other package.
+    Code
+      conflict_prefer("file_ext", "tools")
+    Message
+      [conflicted] Will prefer tools::file_ext over any other package (once attached).
 
 # can register preference for multiple functions
 

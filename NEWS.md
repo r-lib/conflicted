@@ -5,7 +5,7 @@
 * Preferences declared in `.Rprofile` now take effect after R attaches its default packages (#91).
 * `conflict_prefer()` and friends now name the invalid argument and explain its expected type (#103).
 * `conflicts_prefer()` and `conflict_prefer()` work once again (#95).
-* `conflict_prefer()` and `conflicts_prefer()` now error if the preferred package isn't installed or doesn't export the function.
+* `conflict_prefer()` and `conflicts_prefer()` now error if the preferred package isn't installed or doesn't export the function. The preference message now says when the preference will only take effect once the package is attached (#92).
 # conflicted 1.2.1
 
 * Compatibility fix for upcoming R-devel release.
