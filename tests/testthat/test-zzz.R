@@ -1,28 +1,7 @@
 test_that("detaching package attached before conflicted updates conflicts", {
   skip_if_not_installed("dplyr")
 
-  lib <- NULL
-  if (!nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_"))) {
-    lib <- tempfile("conflicted-lib-")
-    dir.create(lib)
-    defer(unlink(lib, recursive = TRUE))
-
-    install.packages(
-      pkgload::pkg_path(),
-      lib = lib,
-      repos = NULL,
-      type = "source",
-      dependencies = FALSE,
-      quiet = TRUE,
-      INSTALL_opts = c(
-        "--no-docs",
-        "--no-html",
-        "--no-help",
-        "--no-byte-compile",
-        "--no-test-load"
-      )
-    )
-  }
+  lib <- local_installed_conflicted()
 
   res <- callr::r(
     function() {
@@ -72,7 +51,10 @@ test_that("unloading removes shims", {
 test_that("preferences survive startup when default packages attach", {
   skip_if_not_installed("dplyr")
 
-  profile <- withr::local_tempfile()
+  lib <- local_installed_conflicted()
+
+  profile <- tempfile(fileext = ".R")
+  defer(unlink(profile))
   writeLines(
     c(
       "library(dplyr)",
@@ -80,49 +62,50 @@ test_that("preferences survive startup when default packages attach", {
     ),
     profile
   )
-  withr::local_envvar(c(
-    R_PROFILE_USER = profile,
-    R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep),
-    R_DEFAULT_PACKAGES = "datasets,utils,grDevices,graphics,stats,methods"
-  ))
 
-  exe <- if (.Platform$OS.type == "windows") "Rterm.exe" else "R"
-  output <- system2(
-    file.path(R.home("bin"), exe),
-    c(
-      "--slave",
-      "--no-environ",
-      "--no-site-file",
-      "--no-restore",
-      "--no-save",
-      "-e",
-      shQuote('cat("uses dplyr filter:", identical(filter, dplyr::filter))')
-    ),
-    stdout = TRUE,
-    stderr = TRUE
+  uses_dplyr <- callr::r(
+    function() {
+      identical(filter, dplyr::filter)
+    },
+    libpath = c(lib, .libPaths()),
+    user_profile = TRUE,
+    env = c(
+      R_PROFILE_USER = profile,
+      R_DEFAULT_PACKAGES = "datasets,utils,grDevices,graphics,stats,methods"
+    )
   )
-  expect_match(output, "uses dplyr filter: TRUE", all = FALSE)
+  expect_identical(uses_dplyr, TRUE)
 })
 
 test_that("preferences only apply while their winner is available", {
   skip_if_not_installed("dplyr")
 
-  result <- callr::r(function() {
-    library(conflicted)
-    conflicts_prefer(dplyr::filter, .quiet = TRUE)
-    before <- identical(filter, stats::filter)
+  lib <- local_installed_conflicted()
 
-    library(dplyr)
-    during <- identical(filter, dplyr::filter)
-    conflicts_prefer(utils::filter, .quiet = TRUE)
-    unresolved <- "filter" %in% names(conflict_scout())
+  result <- callr::r(
+    function() {
+      library(conflicted)
+      conflicts_prefer(dplyr::filter, .quiet = TRUE)
+      before <- identical(filter, stats::filter)
 
-    conflicts_prefer(dplyr::filter, .quiet = TRUE)
-    detach("package:dplyr")
-    after <- identical(filter, stats::filter)
+      library(dplyr)
+      during <- identical(filter, dplyr::filter)
+      conflicts_prefer(utils::filter, .quiet = TRUE)
+      unresolved <- "filter" %in% names(conflict_scout())
 
-    c(before = before, during = during, unresolved = unresolved, after = after)
-  })
+      conflicts_prefer(dplyr::filter, .quiet = TRUE)
+      detach("package:dplyr")
+      after <- identical(filter, stats::filter)
+
+      c(
+        before = before,
+        during = during,
+        unresolved = unresolved,
+        after = after
+      )
+    },
+    libpath = c(lib, .libPaths())
+  )
   expect_equal(
     result,
     c(before = TRUE, during = TRUE, unresolved = TRUE, after = TRUE)
