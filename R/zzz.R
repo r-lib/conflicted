@@ -1,10 +1,7 @@
 .onLoad <- function(...) {
   has_moved <<- memoise::memoise(has_moved)
 
-  # Default packages attach after .Rprofile, via base::require() which
-  # bypasses our shims, so rebuild as each remaining one attaches.
-  pending <- setdiff(getOption("defaultPackages"), .packages())
-  register_attach_hooks(pending)
+  register_attach_hooks()
 }
 
 .onAttach <- function(...) {
@@ -23,8 +20,11 @@
 # Hooks are left in place; they're no-ops once .conflicts is gone and it's
 # relatively rare to detach and reattach packages.
 
-register_attach_hooks <- function(pkgs = pkgs_attached()) {
-  lapply(pkgs, \(pkg) register_attach_hook(pkg))
+register_attach_hooks <- function() {
+  # If conflicted is called from inside .Rprofile, default packages
+  # are probably not attached, so we make sure re-register once they are
+  pending <- setdiff(getOption("defaultPackages"), .packages())
+  lapply(pending, \(pkg) register_attach_hook(pkg))
   invisible()
 }
 
