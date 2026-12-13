@@ -1,6 +1,7 @@
 # conflicted (development version)
 
 * conflicted now requires R >= 4.1.0.
+* `?` and `help()` now open the help page for the version of a conflicted function that conflicted would use (i.e. your preference, if declared), instead of offering every package (#19).
 * Conflicts with packages loaded before conflicted are now removed when those packages are detached (#123).
 * Preferences declared in `.Rprofile` now take effect after R attaches its default packages (#91).
 * `conflict_prefer()` and friends now name the invalid argument and explain its expected type (#103).

@@ -4,8 +4,9 @@ conflicts_register <- function(pkgs = pkgs_attached()) {
   env <- conflicts_init()
   map2(names(conflicts), conflicts, conflict_disambiguate, env = env)
 
-  # Shim library() and require() so we can rebuild
-  shims_bind(env)
+  # Shim library() and require() so we can rebuild, and help() and `?`
+  # so they can flag conflicts
+  shims_bind(env, conflicts)
 
   env
 }

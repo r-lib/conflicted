@@ -1,5 +1,10 @@
-shims_bind <- function(env = caller_env()) {
-  env_bind(env, library = shim_library_3_6, require = shim_require_3_6)
+shims_bind <- function(env = caller_env(), conflicts = list()) {
+  env_bind(
+    env,
+    library = shim_library_3_6,
+    require = shim_require_3_6,
+    !!!help_shims(env, conflicts)
+  )
 }
 
 # library -----------------------------------------------------------------
@@ -103,4 +108,52 @@ package_name <- function(package, character.only = FALSE) {
   }
 
   package
+}
+
+# help --------------------------------------------------------------------
+
+help_shims <- function(env, conflicts) {
+  force(conflicts)
+
+  # Forward to whatever is next on the search path (e.g. pkgload's dev shims)
+  next_fun <- function(name) {
+    get(name, envir = parent.env(env), mode = "function")
+  }
+
+  shim_help <- function(topic, package = NULL, ...) {
+    name <- help_topic(substitute(topic))
+    if (!missing(package) || is.null(name) || !has_name(conflicts, name)) {
+      call <- sys.call()
+      call[[1]] <- next_fun("help")
+      return(eval(call, parent.frame()))
+    }
+    help_conflicted(name, conflicts[[name]])
+  }
+
+  shim_question <- function(e1, e2) {
+    topic <- if (missing(e2)) help_topic(substitute(e1))
+    if (is.null(topic) || !has_name(conflicts, topic)) {
+      call <- sys.call()
+      call[[1]] <- next_fun("?")
+      return(eval(call, parent.frame()))
+    }
+    help_conflicted(topic, conflicts[[topic]])
+  }
+
+  list(help = shim_help, `?` = shim_question)
+}
+
+help_topic <- function(expr) {
+  if (is_symbol(expr)) {
+    as_string(expr)
+  } else if (is_string(expr)) {
+    expr
+  } else {
+    NULL
+  }
+}
+
+help_conflicted <- function(topic, pkgs) {
+  # `pkgs` has preferences applied, so the first is the one that would be used
+  utils::help((topic), package = (pkgs[[1]]))
 }
