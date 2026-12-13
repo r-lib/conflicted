@@ -1,3 +1,9 @@
+# From purrr:::defer()
+defer <- function(expr, env = caller_env(), after = FALSE) {
+  thunk <- as.call(list(function() expr))
+  do.call(on.exit, list(thunk, TRUE, after), envir = env)
+}
+
 invert <- function(x) {
   if (length(x) == 0) {
     return()

@@ -23,7 +23,7 @@ shim_library_3_6 <- function(
     package <- package_name(enquo(package), character.only = character.only)
 
     conflicts_reset()
-    on.exit(conflicts_register())
+    defer(conflicts_register())
     on_detach(package, \() conflicts_remove(package))
 
     library(
@@ -70,7 +70,7 @@ shim_require_3_6 <- function(
   package <- package_name(enquo(package), character.only = character.only)
 
   conflicts_reset()
-  on.exit(conflicts_register())
+  defer(conflicts_register())
   on_detach(package, \() conflicts_remove(package))
 
   require(
