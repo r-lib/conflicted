@@ -32,29 +32,27 @@ startup_hooks <- env()
 conflicts_register_startup_hooks <- function() {
   pending <- setdiff(getOption("defaultPackages"), .packages())
   for (pkg in setdiff(pending, env_names(startup_hooks))) {
-    hook <- packageEvent(pkg, "attach")
-    setHook(hook, conflicts_refresh_startup)
-    startup_hooks[[pkg]] <- hook
+    setHook(packageEvent(pkg, "attach"), conflicts_refresh_startup)
+    startup_hooks[[pkg]] <- TRUE
   }
 }
 
-conflicts_refresh_startup <- function(pkg, ...) {
-  conflicts_remove_startup_hooks(pkg)
+conflicts_refresh_startup <- function(...) {
   if (conflicts_attached()) {
     conflicts_register()
   }
 }
 
-conflicts_remove_startup_hooks <- function(pkgs = env_names(startup_hooks)) {
-  for (pkg in intersect(pkgs, env_names(startup_hooks))) {
-    hook <- startup_hooks[[pkg]]
+conflicts_remove_startup_hooks <- function() {
+  for (pkg in env_names(startup_hooks)) {
+    hook <- packageEvent(pkg, "attach")
     remaining <- Filter(
       function(x) !identical(x, conflicts_refresh_startup),
       getHook(hook)
     )
     setHook(hook, remaining, action = "replace")
-    env_unbind(startup_hooks, pkg)
   }
+  env_unbind(startup_hooks, env_names(startup_hooks))
 }
 
 # Environment management -------------------------------------------------
