@@ -37,6 +37,7 @@
 <ul><li><p>Conflicts with packages loaded before conflicted are now removed when those packages are detached (#.</p></li>
 <li><p>conflicted now requires R &gt;= 4.1.0.</p></li>
 <li><p>Conflict preference functions now name the invalid argument and explain its expected type (<a href="https://github.com/r-lib/conflicted/issues/103" class="external-link">#103</a>).</p></li>
+<li><p>Preferences declared in <code>.Rprofile</code> now take effect after R attaches its default packages (<a href="https://github.com/r-lib/conflicted/issues/91" class="external-link">#91</a>).</p></li>
 <li><p>Preferences take effect again: <code><a href="../reference/conflicts_prefer.html">conflicts_prefer()</a></code> and <code><a href="../reference/conflict_prefer.html">conflict_prefer()</a></code> bind the winner in <code>.conflicts</code>, so a package attached in front of it no longer masks it (<a href="https://github.com/r-lib/conflicted/issues/95" class="external-link">#95</a>). # conflicted 1.2.1</p></li>
 <li><p>Compatiblity fix for upcoming R-devel release.</p></li>
 <li><p><code><a href="../reference/conflict_scout.html">conflict_scout()</a></code> refers to the package where the function was defined, for reexported functions (<a href="https://github.com/r-lib/conflicted/issues/93" class="external-link">#93</a>).</p></li>

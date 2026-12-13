@@ -11,6 +11,10 @@
   explain its expected type
   ([\#103](https://github.com/r-lib/conflicted/issues/103)).
 
+- Preferences declared in `.Rprofile` now take effect after R attaches
+  its default packages
+  ([\#91](https://github.com/r-lib/conflicted/issues/91)).
+
 - Preferences take effect again:
   [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
   and
