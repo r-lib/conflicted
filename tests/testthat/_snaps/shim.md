@@ -1,3 +1,10 @@
+# library() silences masking messages from Depends
+
+    Code
+      messages
+    Output
+      [1] "Loading required package: methods"
+
 # package_name throws errors with invalid names
 
     Code

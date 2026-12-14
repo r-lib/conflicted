@@ -1,12 +1,12 @@
 # conflicted (development version)
 
 * conflicted now requires R >= 4.1.0.
-* Attaching conflicted now sets `options(conflicts.policy = list(warn = FALSE))` (unless you have already set it), so packages attached via `Depends` no longer print redundant masking messages. The previous value is restored when conflicted is unloaded (#113).
 * Conflicts with packages loaded before conflicted are now removed when those packages are detached (#123).
 * Preferences declared in `.Rprofile` now take effect after R attaches its default packages (#91).
 * `conflict_prefer()` and friends now name the invalid argument and explain its expected type (#103).
 * `conflict_prefer()` and `conflicts_prefer()` now error if the preferred package isn't installed or doesn't export the function. The preference message now says when the preference will only take effect once the package is attached (#92).
 * `conflict_prefer()` and `conflicts_prefer()` work once again (#95).
+* `library()` and `require()` now silence redundant masking messages from packages attached via `Depends` by default (#113).
 
 # conflicted 1.2.1
 
