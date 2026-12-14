@@ -30,6 +30,7 @@ shim_library_3_6 <- function(
     conflicts_reset()
     defer(conflicts_register())
     register_detach_hook(package)
+    local_conflicts_policy()
 
     library(
       package,
@@ -77,6 +78,7 @@ shim_require_3_6 <- function(
   conflicts_reset()
   defer(conflicts_register())
   register_detach_hook(package)
+  local_conflicts_policy()
 
   require(
     package,
@@ -92,6 +94,24 @@ shim_require_3_6 <- function(
 }
 
 # Helpers -----------------------------------------------------------------
+
+# Packages attached via Depends don't inherit warn.conflicts (#113).
+local_conflicts_policy <- function(frame = caller_env()) {
+  policy <- policy_silence(getOption("conflicts.policy"))
+  if (!is.null(policy)) {
+    local_options(conflicts.policy = policy, .frame = frame)
+  }
+}
+
+# Returns NULL if the policy should be left alone
+policy_silence <- function(policy) {
+  if (is.null(policy)) {
+    list(warn = FALSE)
+  } else if (is.list(policy) && is.null(policy$warn)) {
+    policy$warn <- FALSE
+    policy
+  }
+}
 
 package_name <- function(package, character.only = FALSE) {
   if (!character.only) {
