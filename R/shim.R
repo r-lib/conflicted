@@ -127,7 +127,15 @@ help_shims <- function(env, conflicts) {
       call[[1]] <- next_fun("help")
       return(eval(call, parent.frame()))
     }
-    help_conflicted(name, conflicts[[name]])
+    # Like utils::help(), prefer a character value to the unevaluated name.
+    value <- tryCatch(topic, error = \(e) NULL)
+    if (is_string(value)) {
+      name <- value
+      if (!has_name(conflicts, name)) {
+        return(next_fun("help")((name), ...))
+      }
+    }
+    help_conflicted(name, conflicts[[name]], ...)
   }
 
   shim_question <- function(e1, e2) {
@@ -153,7 +161,7 @@ help_topic <- function(expr) {
   }
 }
 
-help_conflicted <- function(topic, pkgs) {
+help_conflicted <- function(topic, pkgs, ...) {
   # `pkgs` has preferences applied, so the first is the one that would be used
-  utils::help((topic), package = (pkgs[[1]]))
+  utils::help((topic), package = (pkgs[[1]]), ...)
 }

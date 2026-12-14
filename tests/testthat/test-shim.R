@@ -91,6 +91,15 @@ test_that("help shims open the picked package for conflicted topics", {
   expect_equal(help_pkgs(eval(quote(help("plot")), env)), "graphics")
 })
 
+test_that("help preserves options and character variables for conflicted names", {
+  env <- local_help_shims(list(plot = "graphics"))
+  h <- eval(quote(help(plot, help_type = "pdf")), env)
+  expect_equal(attr(h, "type"), "pdf")
+
+  env$plot <- "mean"
+  expect_equal(help_pkgs(eval(quote(help(plot)), env)), "base")
+})
+
 test_that("help shims forward everything else", {
   env <- local_help_shims(list(plot = "graphics"))
 
