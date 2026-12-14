@@ -5,6 +5,7 @@
 }
 
 .onAttach <- function(...) {
+  conflicts_policy_set()
   conflicts_register()
   register_detach_hooks()
 }
@@ -14,6 +15,44 @@
 # detaches the wrong environment.
 .onUnload <- function(...) {
   conflicts_reset()
+  conflicts_policy_restore()
+}
+
+# conflicts.policy -------------------------------------------------------------
+# conflicted reports conflicts when they're used, so base R's attach-time
+# warnings are redundant. The shim silences the top-level library() call, but
+# packages attached via Depends need the global option (#113).
+
+the <- new.env(parent = emptyenv())
+
+# Returns NULL if the policy should be left alone
+policy_silence <- function(policy) {
+  if (is.null(policy)) {
+    list(warn = FALSE)
+  } else if (is.list(policy) && is.null(policy$warn)) {
+    policy$warn <- FALSE
+    policy
+  }
+}
+
+conflicts_policy_set <- function() {
+  new <- policy_silence(getOption("conflicts.policy"))
+  if (!is.null(new)) {
+    old <- options(conflicts.policy = new)[[1]]
+    the$policy <- list(old = old, new = new)
+  }
+  invisible()
+}
+
+conflicts_policy_restore <- function() {
+  # Only restore if no one has changed the option since we set it
+  if (!is.null(the$policy)) {
+    if (identical(getOption("conflicts.policy"), the$policy$new)) {
+      options(conflicts.policy = the$policy$old)
+    }
+    the$policy <- NULL
+  }
+  invisible()
 }
 
 # Hooks ----------------------------------------------------------------------
