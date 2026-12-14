@@ -28,6 +28,10 @@
   [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
   work once again
   ([\#95](https://github.com/r-lib/conflicted/issues/95)).
+- [`library()`](https://rdrr.io/r/base/library.html) and
+  [`require()`](https://rdrr.io/r/base/library.html) now silence
+  redundant masking messages from packages attached via `Depends` by
+  default ([\#113](https://github.com/r-lib/conflicted/issues/113)).
 
 ## conflicted 1.2.1
 
