@@ -35,6 +35,8 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="conflicted-development-version">conflicted (development version)<a class="anchor" aria-label="anchor" href="#conflicted-development-version"></a></h2>
 <ul><li>conflicted now requires R &gt;= 4.1.0.</li>
+<li>
+<code>?</code> and <code><a href="https://rdrr.io/r/utils/help.html" class="external-link">help()</a></code> now open the help page for the version of a conflicted function that conflicted would use (i.e. your preference, if declared), instead of offering every package (<a href="https://github.com/r-lib/conflicted/issues/19" class="external-link">#19</a>).</li>
 <li>Conflicts with packages loaded before conflicted are now removed when those packages are detached (<a href="https://github.com/r-lib/conflicted/issues/123" class="external-link">#123</a>).</li>
 <li>Preferences declared in <code>.Rprofile</code> now take effect after R attaches its default packages (<a href="https://github.com/r-lib/conflicted/issues/91" class="external-link">#91</a>).</li>
 <li>

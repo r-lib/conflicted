@@ -3,6 +3,10 @@
 ## conflicted (development version)
 
 - conflicted now requires R \>= 4.1.0.
+- `?` and [`help()`](https://rdrr.io/r/utils/help.html) now open the
+  help page for the version of a conflicted function that conflicted
+  would use (i.e. your preference, if declared), instead of offering
+  every package ([\#19](https://github.com/r-lib/conflicted/issues/19)).
 - Conflicts with packages loaded before conflicted are now removed when
   those packages are detached
   ([\#123](https://github.com/r-lib/conflicted/issues/123)).
