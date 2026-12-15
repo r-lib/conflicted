@@ -15,3 +15,6 @@
 ^pkgdown$
 ^CRAN-SUBMISSION$
 ^AGENTS\.md$
+^[.]?air[.]toml$
+^\.vscode$
+^vignettes/articles$
