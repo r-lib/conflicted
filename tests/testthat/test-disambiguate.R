@@ -38,6 +38,8 @@ test_that("conflict_disambiguate() creates active bindings for conflicts", {
 test_that("display namespace if not attached", {
   cnds <- callr::r(
     function(is_devel) {
+      # because we're in a subprocess that doesn't inherit options
+      testthat::local_reproducible_output()
       if (is_devel) {
         pkgload::load_all(attach = FALSE)
       }
