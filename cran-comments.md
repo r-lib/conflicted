@@ -4,4 +4,4 @@
 
 ## revdepcheck results
 
-This is a patch releas resolving a small R-devel future issue so I did not check reverse dependencies.
+There were no revdep failures.
