@@ -79,12 +79,10 @@ conflict_scout()
 #> • `lag()`: dplyr and stats
 ```
 
-Note that since we resolved the `filter()` conflict it’s no longer
-reported.
+Note that the `filter()` conflict is not reported since we resolved it.
 
-See [How conflicted
-works](https://conflicted.r-lib.org/articles/background.html) for
-details, history, and alternative approaches.
+See `vignette("background", package = "conflicted")` for details,
+history, and alternative approaches.
 
 ## Code of Conduct
 
