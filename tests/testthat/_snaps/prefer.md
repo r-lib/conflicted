@@ -11,11 +11,6 @@
       Error in `conflict_prefer()`:
       ! `quiet` must be `TRUE` or `FALSE`, not `NA`.
     Code
-      conflict_prefer("mean", "notapackage")
-    Condition
-      Error in `conflict_prefer()`:
-      ! notapackage is not installed.
-    Code
       conflict_prefer("notafunction", "base")
     Condition
       Error in `conflict_prefer()`:

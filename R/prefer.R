@@ -48,7 +48,7 @@ conflict_prefer <- function(name, winner, losers = NULL, quiet = FALSE) {
 
 check_exported <- function(name, winner, call = caller_env()) {
   if (!is_installed(winner)) {
-    cli::cli_abort("{.pkg {winner}} is not installed.", call = call)
+    return(invisible(NULL))
   }
   if (!name %in% getNamespaceExports(winner)) {
     cli::cli_abort(

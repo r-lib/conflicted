@@ -12,7 +12,6 @@ test_that("conflict_prefer() checks its inputs", {
   expect_snapshot(error = TRUE, {
     conflict_prefer(1, "base")
     conflict_prefer("mean", "base", quiet = NA)
-    conflict_prefer("mean", "notapackage")
     conflict_prefer("notafunction", "base")
   })
 })

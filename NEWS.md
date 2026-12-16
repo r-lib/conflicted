@@ -10,7 +10,7 @@
 * conflicted now requires R >= 4.1.0.
 * Detaching a package now removes its conflicts even if you attached it before loading conflicted (#123).
 * `conflict_prefer()` and related functions now identify invalid arguments and report the expected type (#103).
-* `conflict_prefer()` and `conflicts_prefer()` now throw an error if the preferred package isn't installed or doesn't export the function. If the package isn't attached, the message explains that the preference won't take effect until you attach it (#92).
+* `conflict_prefer()` and `conflicts_prefer()` now throw an error if the preferred package is installed but doesn't export the function. If the package isn't attached, the message explains that the preference won't take effect until you attach it (#92).
 * `conflict_prefer()` and `conflicts_prefer()` once again ensure that the preferred function wins regardless of the order in which you attach packages (@M-Colley, #129).
 * `library()` and `require()` now silence redundant masking messages from packages attached via `Depends` by default (#113).
 

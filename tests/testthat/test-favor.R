@@ -23,11 +23,17 @@ test_that("conflicts_prefer() checks its inputs", {
   })
 })
 
+test_that("conflicts_prefer() accepts an uninstalled winner", {
+  # Relied upon by tidymodels and lessR
+  local_prefs()
+  conflicts_prefer(notapackage::mean, .quiet = TRUE)
+  expect_equal(prefs_resolve("mean"), "notapackage")
+})
+
 test_that("conflicts_prefer() checks that functions are exported", {
   local_prefs()
 
   expect_snapshot(error = TRUE, {
-    conflicts_prefer(base::mean, notapackage::mean)
     conflicts_prefer(base::mean, base::notafunction)
   })
   expect_equal(prefs_ls(), character())
