@@ -35,7 +35,21 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="articles/background.html">How conflicted works</a></li>
+  </ul>
+</li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-news" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">News</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-news">
+<li><h6 class="dropdown-header" data-toc-skip>Releases</h6></li>
+    <li><a class="external-link dropdown-item" href="https://tidyverse.org/blog/2018/06/conflicted/">conflicted 1.0.0</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="news/index.html">Changelog</a></li>
+  </ul>
+</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -55,7 +69,6 @@
 <!-- badges: start -->
 
 <p>The goal of conflicted is to provide an alternative conflict resolution strategy. R’s default conflict resolution system gives precedence to the most recently loaded package. This can make it hard to detect conflicts, particularly when introduced by an update to an existing package. conflicted takes a different approach, making every conflict an error and forcing you to choose which function to use.</p>
-<p>Thanks to <a href="https://github.com/krlmlr" class="external-link">@krlmlr</a> for this neat idea! This code was previously part of the experimental <a href="https://github.com/hadley/strict" class="external-link">strict</a> package, but I decided improved conflict resolution is useful by itself and worth its own package.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -103,30 +116,8 @@
 <code class="sourceCode R"><span><span class="fu"><a href="reference/conflict_scout.html">conflict_scout</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 1 conflict</span></span>
 <span><span class="co">#&gt; • `lag()`: dplyr and stats</span></span></code></pre></div>
-<p>Functions surrounded by <code>[]</code> have been chosen using one of the built-in rules. Here <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code> has been selected because of the preference declared above; the set operations have been selected because they follow the superset principle and extend the API of the base equivalents.</p>
-<div class="section level3">
-<h3 id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
-</h3>
-<p>Loading conflicted creates a new “conflicted” environment that is attached just after the global environment. This environment contains an active binding for any object that is exported by multiple packages; the active binding will throw an error message describing how to disambiguate the name. The conflicted environment also contains bindings for <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code> and <code><a href="https://rdrr.io/r/base/library.html" class="external-link">require()</a></code> that suppress conflict reporting and update the conflicted environment with any new conflicts.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="alternative-approaches">Alternative approaches<a class="anchor" aria-label="anchor" href="#alternative-approaches"></a>
-</h2>
-<p>It is worth comparing conflicted to <a href="https://github.com/klmr/box" class="external-link">box</a> and <a href="https://github.com/rticulate/import" class="external-link">import</a>. Both packages provide strict alternatives to <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code>, giving much finer control over what functions are added to the search path.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># box expects you to either namespace all package functions or to load them explicitly</span></span>
-<span><span class="fu">box</span><span class="fu">::</span><span class="fu">use</span><span class="op">(</span><span class="va">dplyr</span><span class="op">)</span></span>
-<span><span class="va">dplyr</span><span class="op">$</span><span class="fu">filter</span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span> <span class="op">==</span> <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="co"># or:</span></span>
-<span><span class="fu">box</span><span class="fu">::</span><span class="fu">use</span><span class="op">(</span><span class="va">dplyr</span><span class="op">[</span><span class="va">select</span>, <span class="va">arrange</span>, dplyr_filter <span class="op">=</span> <span class="va">filter</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu">dplyr_filter</span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span> <span class="op">==</span> <span class="fl">8</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># import expects you to explicitly load functions</span></span>
-<span><span class="fu">import</span><span class="fu">::</span><span class="fu">from</span><span class="op">(</span><span class="va">dplyr</span>, <span class="va">select</span>, <span class="va">arrange</span>, dplyr_filter <span class="op">=</span> <span class="va">filter</span><span class="op">)</span></span>
-<span><span class="fu">dplyr_filter</span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">cyl</span> <span class="op">==</span> <span class="fl">8</span><span class="op">)</span></span></code></pre></div>
-<p>These require more upfront work than conflicted, in return for greater precision and control.</p>
-<p>Since conflicted was created base R also improved its tools for managing search path conflicts. See <a href="https://developer.r-project.org/Blog/public/2019/03/19/managing-search-path-conflicts/" class="external-link">the blog post</a> by Luke Tierney for details. The main difference is that base R requires up front conflict resolution of all functions when loading a package; conflicted only reports problems as you use conflicted functions.</p>
+<p>Note that the <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code> conflict is not reported since we resolved it.</p>
+<p>See <code>vignette("background", package = "conflicted")</code> for details, history, and alternative approaches.</p>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
