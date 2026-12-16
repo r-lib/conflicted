@@ -14,5 +14,7 @@ development:
 
 news:
   releases:
+  - text: "conflicted 1.3.0"
+    href: https://opensource.posit.co/blog/2026-12-16_conflicted-1-3-0/
   - text: "conflicted 1.0.0"
     href: https://tidyverse.org/blog/2018/06/conflicted/
