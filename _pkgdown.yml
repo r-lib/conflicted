@@ -11,3 +11,8 @@ template:
 
 development:
   mode: auto
+
+news:
+  releases:
+  - text: "conflicted 1.0.0"
+    href: https://tidyverse.org/blog/2018/06/conflicted/
