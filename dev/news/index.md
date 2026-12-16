@@ -2,6 +2,8 @@
 
 ## conflicted (development version)
 
+## conflicted 1.3.0
+
 ### New features
 
 - conflicted now works in `.Rprofile`. Preferences declared there take
