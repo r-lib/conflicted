@@ -1,10 +1,51 @@
 # Changelog
 
+## conflicted 1.3.0
+
+### New features
+
+- conflicted now works in `.Rprofile`. Preferences declared there take
+  effect after R attaches its default packages
+  ([\#91](https://github.com/r-lib/conflicted/issues/91)).
+- `?` and [`help()`](https://rdrr.io/r/utils/help.html) now open the
+  help page for the function that conflicted would select, honoring any
+  preference you’ve declared, instead of listing all matching packages
+  ([\#19](https://github.com/r-lib/conflicted/issues/19)).
+
+### Bug fixes and minor improvements
+
+- conflicted now requires R \>= 4.1.0.
+- Detaching a package now removes its conflicts even if you attached it
+  before loading conflicted
+  ([\#123](https://github.com/r-lib/conflicted/issues/123)).
+- [`conflict_prefer()`](https://conflicted.r-lib.org/reference/conflict_prefer.md)
+  and related functions now identify invalid arguments and report the
+  expected type
+  ([\#103](https://github.com/r-lib/conflicted/issues/103)).
+- [`conflict_prefer()`](https://conflicted.r-lib.org/reference/conflict_prefer.md)
+  and
+  [`conflicts_prefer()`](https://conflicted.r-lib.org/reference/conflicts_prefer.md)
+  now throw an error if the preferred package is installed but doesn’t
+  export the function. If the package isn’t attached, the message
+  explains that the preference won’t take effect until you attach it
+  ([\#92](https://github.com/r-lib/conflicted/issues/92)).
+- [`conflict_prefer()`](https://conflicted.r-lib.org/reference/conflict_prefer.md)
+  and
+  [`conflicts_prefer()`](https://conflicted.r-lib.org/reference/conflicts_prefer.md)
+  once again ensure that the preferred function wins regardless of the
+  order in which you attach packages
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#129](https://github.com/r-lib/conflicted/issues/129)).
+- [`library()`](https://rdrr.io/r/base/library.html) and
+  [`require()`](https://rdrr.io/r/base/library.html) now silence
+  redundant masking messages from packages attached via `Depends` by
+  default ([\#113](https://github.com/r-lib/conflicted/issues/113)).
+
 ## conflicted 1.2.1
 
 CRAN release: 2026-12-01
 
-- Compatiblity fix for upcoming R-devel release.
+- Compatibility fix for upcoming R-devel release.
 - [`conflict_scout()`](https://conflicted.r-lib.org/reference/conflict_scout.md)
   refers to the package where the function was defined, for reexported
   functions ([\#93](https://github.com/r-lib/conflicted/issues/93)).
@@ -41,8 +82,11 @@ CRAN release: 2023-02-01
 
 CRAN release: 2021-11-26
 
-- New `conflicted_prefer_all()` and `conflicted_prefer_matching()` to
-  prefer functions en masse
+- New
+  [`conflict_prefer_all()`](https://conflicted.r-lib.org/reference/conflict_prefer.md)
+  and
+  [`conflict_prefer_matching()`](https://conflicted.r-lib.org/reference/conflict_prefer.md)
+  to prefer functions en masse
   ([\#51](https://github.com/r-lib/conflicted/issues/51)).
 
 - Improvements to conflict detection and resolution:

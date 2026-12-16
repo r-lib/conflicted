@@ -13,12 +13,12 @@ Source:
 [`DESCRIPTION`](https://github.com/r-lib/conflicted/blob/main/DESCRIPTION)
 
 Wickham H (2026). *conflicted: An Alternative Conflict Resolution
-Strategy*. R package version 1.2.1, <https://conflicted.r-lib.org/>.
+Strategy*. R package version 1.3.0, <https://conflicted.r-lib.org/>.
 
     @Manual{,
       title = {conflicted: An Alternative Conflict Resolution Strategy},
       author = {Hadley Wickham},
       year = {2026},
-      note = {R package version 1.2.1},
+      note = {R package version 1.3.0},
       url = {https://conflicted.r-lib.org/},
     }
