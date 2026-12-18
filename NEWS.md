@@ -1,6 +1,8 @@
 # conflicted (development version)
 
 * The error for an ambiguous function now has class `conflicted_error_ambiguous` and carries the function's `name` and the `packages` that export it, so other tools can offer the choice without parsing the message (#135).
+* `?` and `help()` no longer error for functions whose conflict conflicted resolves automatically, such as `intersect()` with dplyr attached or `mean()` with Matrix attached (@greglum, #137).
+* `conflict_prefer()` and `conflicts_prefer()` once again accept datasets, such as `conflicts_prefer(datasets::mtcars)` (@greglum, #138).
 
 # conflicted 1.3.0
 

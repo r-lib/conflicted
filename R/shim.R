@@ -133,7 +133,8 @@ package_name <- function(package, character.only = FALSE) {
 # help --------------------------------------------------------------------
 
 help_shims <- function(env, conflicts) {
-  force(conflicts)
+  # Drop conflicts that were resolved automatically, e.g. by the superset rule
+  conflicts <- conflicts[lengths(conflicts) > 0]
 
   # Forward to whatever is next on the search path (e.g. pkgload's dev shims)
   next_fun <- function(name) {
