@@ -50,7 +50,7 @@ check_exported <- function(name, winner, call = caller_env()) {
   if (!is_installed(winner)) {
     return(invisible(NULL))
   }
-  if (!name %in% getNamespaceExports(winner)) {
+  if (!name %in% c(getNamespaceExports(winner), pkg_data(winner))) {
     cli::cli_abort(
       "{.pkg {winner}} doesn't export {.fn {name}}.",
       call = call

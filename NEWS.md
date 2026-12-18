@@ -1,5 +1,7 @@
 # conflicted (development version)
 
+* `conflict_prefer()` and `conflicts_prefer()` once again accept datasets, such as `conflicts_prefer(datasets::mtcars)` (@greglum, #138).
+
 # conflicted 1.3.0
 
 ## New features
