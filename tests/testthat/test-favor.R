@@ -38,3 +38,9 @@ test_that("conflicts_prefer() checks that functions are exported", {
   })
   expect_equal(prefs_ls(), character())
 })
+
+test_that("conflicts_prefer() accepts datasets", {
+  local_prefs()
+  conflicts_prefer(datasets::mtcars, .quiet = TRUE)
+  expect_equal(prefs_resolve("mtcars"), "datasets")
+})
