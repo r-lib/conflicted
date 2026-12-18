@@ -2,7 +2,17 @@
 
 ## conflicted (development version)
 
+- [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
+  and
+  [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
+  once again accept datasets, such as
+  `conflicts_prefer(datasets::mtcars)`
+  ([@greglum](https://github.com/greglum),
+  [\#138](https://github.com/r-lib/conflicted/issues/138)).
+
 ## conflicted 1.3.0
+
+CRAN release: 2026-12-16
 
 ### New features
 
