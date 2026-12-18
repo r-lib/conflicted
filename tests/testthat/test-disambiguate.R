@@ -28,11 +28,11 @@ test_that("conflict_disambiguate() creates active bindings for conflicts", {
 
   conflict_disambiguate("x", c("a", "b"), env)
   expect_true(env_binding_are_active(env, "x"))
-  expect_error(env$x, class = "rlang_error")
+  expect_error(env$x, class = "conflicted_error_ambiguous")
 
   conflict_disambiguate("%in%", c("a", "b"), env)
   expect_true(env_binding_are_active(env, "%in%"))
-  expect_error(env$`%in%`, class = "rlang_error")
+  expect_error(env$`%in%`, class = "conflicted_error_ambiguous")
 })
 
 test_that("display namespace if not attached", {
@@ -90,4 +90,16 @@ test_that("can save active binding without error", {
 
   expect_error(save(a, envir = env, file = tempfile()), NA)
   expect_error(save(b, envir = env, file = tempfile()), NA)
+})
+
+test_that("ambiguity errors have a class and carry the name and packages", {
+  cnd <- catch_cnd(disambiguate_prefix("x", c("a", "b"))())
+  expect_s3_class(cnd, "conflicted_error_ambiguous")
+  expect_identical(cnd$name, "x")
+  expect_identical(cnd$packages, c("a", "b"))
+
+  cnd <- catch_cnd(disambiguate_infix("%in%", c("a", "b"))())
+  expect_s3_class(cnd, "conflicted_error_ambiguous")
+  expect_identical(cnd$name, "%in%")
+  expect_identical(cnd$packages, c("a", "b"))
 })
