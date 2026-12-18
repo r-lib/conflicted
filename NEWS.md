@@ -1,5 +1,7 @@
 # conflicted (development version)
 
+* `?` and `help()` no longer error for functions whose conflict conflicted resolves automatically, such as `intersect()` with dplyr attached or `mean()` with Matrix attached (@greglum, #137).
+
 # conflicted 1.3.0
 
 ## New features
