@@ -25,11 +25,15 @@ disambiguate_infix <- function(name, pkgs) {
 
     prefer <- prefer_bullets(pkgs, name)
 
-    cli::cli_abort(c(
-      "{label_conflicted()} {.strong {name}} found in {length(pkgs)} packages.",
-      "Declare a preference with {.fn {add_ns('conflicts_prefer')}}:",
-      prefer
-    ))
+    abort_ambiguous(
+      c(
+        "{label_conflicted()} {.strong {name}} found in {length(pkgs)} packages.",
+        "Declare a preference with {.fn {add_ns('conflicts_prefer')}}:",
+        prefer
+      ),
+      name = name,
+      pkgs = pkgs
+    )
   }
 }
 
@@ -50,13 +54,17 @@ disambiguate_prefix <- function(name, pkgs) {
     names(namespace) <- rep("*", length(namespace))
     prefer <- prefer_bullets(pkgs, name)
 
-    cli::cli_abort(c(
-      "{label_conflicted()} {.strong {name}} found in {length(pkgs)} packages.",
-      "Either pick the one you want with {.code ::}:",
-      namespace,
-      "Or declare a preference with {.fn {add_ns('conflicts_prefer')}}:",
-      prefer
-    ))
+    abort_ambiguous(
+      c(
+        "{label_conflicted()} {.strong {name}} found in {length(pkgs)} packages.",
+        "Either pick the one you want with {.code ::}:",
+        namespace,
+        "Or declare a preference with {.fn {add_ns('conflicts_prefer')}}:",
+        prefer
+      ),
+      name = name,
+      pkgs = pkgs
+    )
   }
 }
 
@@ -65,6 +73,17 @@ add_ns <- function(fun = "") {
 }
 
 # Helpers -----------------------------------------------------------------
+
+abort_ambiguous <- function(message, name, pkgs, .envir = caller_env()) {
+  cli::cli_abort(
+    message,
+    class = "conflicted_error_ambiguous",
+    name = name,
+    packages = pkgs,
+    call = .envir,
+    .envir = .envir
+  )
+}
 
 prefer_bullets <- function(pkgs, name) {
   if (make.names(name) != name) {

@@ -41,7 +41,7 @@
     Code
       cnds$prefix
     Output
-      <error/rlang_error>
+      <error/conflicted_error_ambiguous>
       Error:
       ! [conflicted] x found in 3 packages.
       Either pick the one you want with `::`:
@@ -55,7 +55,7 @@
     Code
       cnds$infix
     Output
-      <error/rlang_error>
+      <error/conflicted_error_ambiguous>
       Error:
       ! [conflicted] %in% found in 3 packages.
       Declare a preference with `conflicted::conflicts_prefer()`:
