@@ -2,6 +2,11 @@
 
 ## conflicted (development version)
 
+- The error for an ambiguous function now has class
+  `conflicted_error_ambiguous` and carries the function’s `name` and the
+  `packages` that export it, so other tools can offer the choice without
+  parsing the message
+  ([\#135](https://github.com/r-lib/conflicted/issues/135)).
 - `?` and [`help()`](https://rdrr.io/r/utils/help.html) no longer error
   for functions whose conflict conflicted resolves automatically, such
   as [`intersect()`](https://generics.r-lib.org/reference/setops.html)
