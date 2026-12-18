@@ -2,6 +2,12 @@
 
 ## conflicted (development version)
 
+- `?` and [`help()`](https://rdrr.io/r/utils/help.html) no longer error
+  for functions whose conflict conflicted resolves automatically, such
+  as [`intersect()`](https://generics.r-lib.org/reference/setops.html)
+  with dplyr attached or [`mean()`](https://rdrr.io/r/base/mean.html)
+  with Matrix attached ([@greglum](https://github.com/greglum),
+  [\#137](https://github.com/r-lib/conflicted/issues/137)).
 - [`conflict_prefer()`](https://conflicted.r-lib.org/dev/reference/conflict_prefer.md)
   and
   [`conflicts_prefer()`](https://conflicted.r-lib.org/dev/reference/conflicts_prefer.md)
