@@ -95,6 +95,16 @@ test_that("preferred functions are bound when conflicts are registered", {
   expect_identical(env$set_names, rlang::set_names)
 })
 
+test_that("preferences don't apply until the winner is attached", {
+  local_load_all(test_path("prefs"))
+  local_prefs()
+
+  conflict_preference_register("set_names", "pkga", quiet = TRUE)
+  conflicts <- conflict_scout(c("rlang", "prefs"))
+
+  expect_equal(conflicts$set_names, c("rlang", "prefs"))
+})
+
 test_that("using canonical reference", {
   local_load_all(test_path("pipe"))
 
