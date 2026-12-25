@@ -52,6 +52,13 @@ conflicts_find <- function(pkgs = NULL) {
       next
     }
 
+    # Preferences only apply once the winner is attached
+    # (`pkgs` doesn't include packages loaded by devtools)
+    winner <- prefs[[fun]][[1]]
+    if (!winner %in% pkgs && !pkg_devtools(winner)) {
+      next
+    }
+
     conflicts[[fun]] <- prefs_resolve(fun, conflicts[[fun]])
   }
 

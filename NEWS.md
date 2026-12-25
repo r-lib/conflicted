@@ -3,6 +3,8 @@
 * The error for an ambiguous function now has class `conflicted_error_ambiguous` and carries the function's `name` and the `packages` that export it, so other tools can offer the choice without parsing the message (#135).
 * `?` and `help()` no longer error for functions whose conflict conflicted resolves automatically, such as `intersect()` with dplyr attached or `mean()` with Matrix attached (@greglum, #137).
 * `conflict_prefer()` and `conflicts_prefer()` once again accept datasets, such as `conflicts_prefer(datasets::mtcars)` (@greglum, #138).
+* `conflict_prefer()` and related functions now only take effect once the preferred package is attached. Previously, `conflicts_prefer(dplyr::union)` replaced igraph's `union()` even if dplyr wasn't attached (@M-Colley, #139).
+* `conflict_prefer_all()`, `conflict_prefer_matching()`, and `conflict_scout()` now include re-exported objects of packages that aren't attached (@M-Colley, #139).
 
 # conflicted 1.3.0
 
