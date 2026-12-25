@@ -18,10 +18,8 @@ pkg_ls <- function(pkg) {
   if (pkg_attached(pkg)) {
     ls(pkg_env_name(pkg))
   } else {
-    ns <- getNamespace(pkg)
-    exports <- getNamespaceExports(ns)
-
-    names <- intersect(exports, env_names(ns))
+    # Includes re-exports, which are not bound in the namespace itself
+    names <- getNamespaceExports(pkg)
     int <- grepl("^.__", names)
     c(names[!int], pkg_data(pkg))
   }

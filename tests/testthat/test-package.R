@@ -8,6 +8,11 @@ test_that("pkg_ls() respects exclude", {
   pkgload::unload("callr")
 })
 
+test_that("pkg_ls() includes re-exports of packages that aren't attached", {
+  skip_if_not_installed("dplyr")
+  expect_contains(pkg_ls("dplyr"), "%>%")
+})
+
 test_that("pkg_data() returns empty for packages without data", {
   expect_equal(pkg_data("base"), character())
 })
