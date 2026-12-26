@@ -135,3 +135,11 @@ test_that("returns FALSE for weird inputs", {
   expect_false(has_moved("pkg", "f", \() .Deprecated()))
   expect_false(has_moved("pkg", "f", \() .Deprecated(1)))
 })
+
+test_that("has_moved() requires the whole name to match", {
+  f <- function() {
+    .Deprecated("pkg::foo_all()")
+  }
+  expect_false(has_moved("pkg", "foo", f))
+  expect_true(has_moved("pkg", "foo_all", f))
+})

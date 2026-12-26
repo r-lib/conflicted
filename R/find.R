@@ -192,5 +192,6 @@ has_moved <- function(pkg, fun, obj = NULL) {
     return(FALSE)
   }
 
-  grepl(paste0("::", fun), new)
+  # The name must end after `fun`, so that e.g. `pkg::fun_all` doesn't match
+  grepl(paste0("::`?\\Q", fun, "\\E(?![\\w]|\\.\\w)"), new, perl = TRUE)
 }
